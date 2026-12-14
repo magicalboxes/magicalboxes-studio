@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>MagicalBoxes™ Studio — Planificador, IA Meta WhatsApp y Catálogo</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <style>
@@ -22,131 +22,122 @@
     --canva: #00c4cc;
     --ml: #ffe600;
   }
-  * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
-  body { margin: 0; padding: 20px; background: var(--bg); color: var(--text); }
+  * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25); }
+  html, body { margin: 0; padding: 0; width: 100%; max-width: 100vw; overflow-x: hidden; background: var(--bg); color: var(--text); }
+  body { padding: 12px; }
+  @media (min-width: 768px) { body { padding: 20px; } }
 
-  /* MODAL GUÍA RÁPIDA */
+  /* MODAL GUIA RAPIDA */
   #help-modal {
-    position: fixed; inset: 0; background: rgba(10, 5, 20, 0.85);
-    display: none; align-items: center; justify-content: center; padding: 20px; z-index: 9998;
+    position: fixed; inset: 0; background: rgba(10, 5, 20, 0.88);
+    display: none; align-items: center; justify-content: center; padding: 16px; z-index: 9998;
   }
   .help-card {
-    max-width: 560px; width: 100%; background: var(--panel); border: 1px solid var(--gold);
-    border-radius: 16px; padding: 26px; box-shadow: 0 20px 50px rgba(0,0,0,0.65);
+    max-width: 560px; width: 100%; max-height: 90vh; overflow-y: auto;
+    background: var(--panel); border: 1px solid var(--gold);
+    border-radius: 16px; padding: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.65);
   }
-  .help-card h3 { margin: 0 0 12px; color: var(--gold); font-size: 1.25rem; }
-  .help-steps { margin: 0 0 18px; padding-left: 20px; color: var(--muted); line-height: 1.6; font-size: 0.9rem; }
+  .help-card h3 { margin: 0 0 12px; color: var(--gold); font-size: 1.15rem; }
+  .help-steps { margin: 0 0 18px; padding-left: 18px; color: var(--muted); line-height: 1.6; font-size: 0.9rem; }
   .help-steps strong { color: var(--gold-soft); }
 
   /* CONTENEDOR PRINCIPAL */
-  .mb-wrap { max-width: 1160px; margin: 0 auto; }
-  .mb-header { text-align: center; margin-bottom: 18px; }
-  .mb-top-bar { display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+  .mb-wrap { max-width: 1160px; margin: 0 auto; width: 100%; }
+  .mb-header { text-align: center; margin-bottom: 14px; }
+  .mb-top-bar { display: flex; justify-content: center; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
   .mb-brand-pill {
-    display: inline-block; font-size: 0.72rem; letter-spacing: 1.5px; text-transform: uppercase;
-    color: var(--gold); border: 1px solid var(--border); padding: 4px 12px; border-radius: 20px;
+    display: inline-block; font-size: 0.68rem; letter-spacing: 1px; text-transform: uppercase;
+    color: var(--gold); border: 1px solid var(--border); padding: 5px 10px; border-radius: 20px;
   }
   .mb-help-btn {
     background: rgba(212, 175, 55, 0.14); border: 1px solid var(--gold); color: var(--gold-soft);
-    padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; cursor: pointer;
+    padding: 6px 12px; border-radius: 20px; font-size: 0.76rem; font-weight: 700; cursor: pointer; min-height: 36px;
   }
-  .mb-title { color: var(--gold); margin: 0 0 6px; font-size: 1.85rem; }
-  .mb-sub { color: var(--muted); margin: 0; font-size: 0.94rem; }
+  .mb-title { color: var(--gold); margin: 0 0 6px; font-size: 1.45rem; line-height: 1.2; }
+  @media (min-width: 768px) { .mb-title { font-size: 1.85rem; } }
+  .mb-sub { color: var(--muted); margin: 0; font-size: 0.88rem; line-height: 1.4; }
 
   /* BARRA MODO FREE DE PRUEBA (5 INTENTOS) */
   .free-trial-bar {
     background: linear-gradient(135deg, rgba(46, 204, 113, 0.12), rgba(38, 24, 63, 0.95));
     border: 1.5px solid rgba(212, 175, 55, 0.65);
-    border-radius: 14px;
-    padding: 14px 18px;
-    margin-bottom: 18px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 14px;
-    flex-wrap: wrap;
+    border-radius: 14px; padding: 14px; margin-bottom: 14px;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  @media (min-width: 768px) {
+    .free-trial-bar { flex-direction: row; align-items: center; justify-content: space-between; padding: 14px 18px; }
   }
   .free-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: #d4af37;
-    color: #120b1e;
-    font-size: 0.72rem;
-    font-weight: 900;
-    letter-spacing: 0.6px;
-    padding: 3px 10px;
-    border-radius: 20px;
-    text-transform: uppercase;
-    margin-bottom: 5px;
+    display: inline-flex; align-items: center; gap: 6px;
+    background: #d4af37; color: #120b1e; font-size: 0.7rem; font-weight: 900;
+    letter-spacing: 0.5px; padding: 3px 10px; border-radius: 20px; text-transform: uppercase; margin-bottom: 5px;
   }
-  .free-title { margin: 0 0 3px; font-size: 0.98rem; color: var(--gold-soft); font-weight: 800; }
-  .free-desc { margin: 0; font-size: 0.82rem; color: var(--muted); line-height: 1.4; }
-  .free-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .free-title { margin: 0 0 3px; font-size: 0.95rem; color: var(--gold-soft); font-weight: 800; }
+  .free-desc { margin: 0; font-size: 0.8rem; color: var(--muted); line-height: 1.4; }
+  .free-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .attempts-pill {
-    background: #140b24;
-    border: 1px solid var(--gold);
-    color: #7bed9f;
-    padding: 8px 14px;
-    border-radius: 10px;
-    font-size: 0.82rem;
-    font-weight: 800;
+    background: #140b24; border: 1px solid var(--gold); color: #7bed9f;
+    padding: 8px 12px; border-radius: 10px; font-size: 0.8rem; font-weight: 800;
   }
   .attempts-pill.empty { color: #ff8a95; border-color: #ff7b89; }
   .btn-buy-upsell {
-    background: linear-gradient(135deg, #e2be4b, #b6891c);
-    color: #120b1e;
-    font-weight: 800;
-    font-size: 0.84rem;
-    padding: 10px 16px;
-    border-radius: 9px;
-    text-decoration: none;
-    white-space: nowrap;
+    background: linear-gradient(135deg, #e2be4b, #b6891c); color: #120b1e;
+    font-weight: 800; font-size: 0.84rem; padding: 10px 14px; border-radius: 9px;
+    text-decoration: none; display: inline-flex; align-items: center; justify-content: center; min-height: 42px; flex: 1;
   }
+  @media (min-width: 768px) { .btn-buy-upsell { flex: initial; } }
   .btn-reset-trial {
-    background: transparent;
-    border: 1px solid var(--border);
-    color: var(--muted);
-    font-size: 0.76rem;
-    padding: 7px 10px;
-    border-radius: 8px;
-    cursor: pointer;
+    background: #140b24; border: 1px solid var(--border); color: var(--muted);
+    font-size: 0.78rem; padding: 8px 12px; border-radius: 8px; cursor: pointer; min-height: 40px;
   }
 
-  .mb-tabs { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 22px; }
+  /* PESTANAS ADAPTADAS A CELULAR */
+  .mb-tabs {
+    display: flex; gap: 8px; overflow-x: auto; -webkit-overflow-scrolling: touch;
+    padding-bottom: 6px; margin-bottom: 16px; scrollbar-width: none;
+  }
+  .mb-tabs::-webkit-scrollbar { display: none; }
+  @media (min-width: 768px) { .mb-tabs { flex-wrap: wrap; justify-content: center; overflow-x: visible; } }
   .mb-tab {
     background: var(--panel); color: var(--text); border: 1px solid var(--border);
-    padding: 11px 15px; border-radius: 10px; font-weight: 700; font-size: 0.86rem; cursor: pointer; transition: 0.2s;
+    padding: 11px 14px; border-radius: 10px; font-weight: 700; font-size: 0.84rem;
+    cursor: pointer; white-space: nowrap; flex-shrink: 0; min-height: 44px;
   }
   .mb-tab.active { background: var(--gold); color: #120b1e; border-color: var(--gold); }
 
-  .mb-grid { display: none; background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 24px; }
-  .mb-grid.active { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 26px; align-items: start; }
-  @media (max-width: 880px) { .mb-grid.active { grid-template-columns: 1fr; } }
+  .mb-grid { display: none; background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 14px; }
+  @media (min-width: 768px) { .mb-grid { padding: 24px; } }
+  .mb-grid.active { display: grid; grid-template-columns: 1fr; gap: 20px; align-items: start; }
+  @media (min-width: 880px) { .mb-grid.active { grid-template-columns: 1.08fr 0.92fr; gap: 26px; } }
 
-  label { display: block; font-size: 0.74rem; letter-spacing: 0.5px; color: var(--gold-soft); font-weight: 700; margin-bottom: 6px; text-transform: uppercase; }
+  label { display: block; font-size: 0.72rem; letter-spacing: 0.5px; color: var(--gold-soft); font-weight: 700; margin-bottom: 6px; text-transform: uppercase; }
   input[type="text"], input[type="number"], input[type="date"], textarea, select {
-    width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border);
-    background: var(--field); color: var(--text); margin-bottom: 12px; font-size: 0.92rem;
+    width: 100%; padding: 11px 12px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--field); color: var(--text); margin-bottom: 12px; font-size: 16px; min-height: 44px;
+  }
+  @media (min-width: 768px) {
+    input[type="text"], input[type="number"], input[type="date"], textarea, select { font-size: 0.92rem; padding: 10px 12px; }
   }
   input[type="file"] { width: 100%; margin-bottom: 12px; color: var(--muted); font-size: 0.84rem; }
 
-  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
-  @media (max-width: 600px) { .row-2, .row-3 { grid-template-columns: 1fr; } }
+  .row-2 { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  @media (min-width: 560px) { .row-2 { grid-template-columns: 1fr 1fr; } }
+  .row-3 { display: grid; grid-template-columns: 1fr; gap: 8px; }
+  @media (min-width: 560px) { .row-3 { grid-template-columns: 1fr 1fr 1fr; } }
 
-  .swatches { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
-  .swatch { width: 30px; height: 30px; border-radius: 50%; border: 2px solid #ffffff; cursor: pointer; position: relative; }
+  .swatches { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+  .swatch { width: 38px; height: 38px; border-radius: 50%; border: 2px solid #ffffff; cursor: pointer; position: relative; }
+  @media (min-width: 768px) { .swatch { width: 30px; height: 30px; } }
   .swatch.selected::after {
     content: '✓'; position: absolute; top: -3px; right: -3px; background: var(--gold); color: #120b1e;
-    font-size: 10px; width: 14px; height: 14px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 900;
+    font-size: 10px; width: 15px; height: 15px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 900;
   }
 
-  .size-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 10px; }
-  @media (max-width: 640px) { .size-row { grid-template-columns: repeat(2, 1fr); } }
+  .size-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 10px; }
+  @media (min-width: 640px) { .size-row { grid-template-columns: repeat(4, 1fr); } }
   .size-btn {
     background: var(--field); color: var(--text); border: 1px solid var(--border);
-    padding: 9px 6px; border-radius: 8px; font-size: 0.8rem; font-weight: 600; cursor: pointer; text-align: center;
+    padding: 10px 6px; border-radius: 8px; font-size: 0.82rem; font-weight: 600; cursor: pointer; text-align: center; min-height: 46px;
   }
   .size-btn.active { border-color: var(--gold); background: #2d1b4e; color: var(--gold-soft); }
 
@@ -156,20 +147,21 @@
   }
   .custom-size-panel.open { display: block; }
 
-  .items-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+  .items-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 14px; }
+  @media (min-width: 560px) { .items-list { grid-template-columns: repeat(3, 1fr); } }
   .item-btn {
     background: var(--field); color: var(--text); border: 1px solid var(--border);
-    padding: 9px 6px; border-radius: 8px; font-size: 0.83rem; cursor: pointer; text-align: center;
+    padding: 10px 6px; border-radius: 8px; font-size: 0.84rem; cursor: pointer; text-align: center; min-height: 44px;
   }
   .item-btn.active { border-color: var(--gold); background: #2d1b4e; font-weight: 700; color: var(--gold-soft); }
 
   .extras-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; }
   .extra-chip {
     background: #271742; border: 1px solid var(--gold); color: var(--gold-soft);
-    padding: 5px 10px; border-radius: 20px; font-size: 0.78rem; display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 10px; border-radius: 20px; font-size: 0.78rem; display: inline-flex; align-items: center; gap: 6px;
   }
   .extra-chip button {
-    background: none; border: none; color: #ff9aa2; font-weight: 800; cursor: pointer; padding: 0; font-size: 0.85rem;
+    background: none; border: none; color: #ff9aa2; font-weight: 800; cursor: pointer; padding: 0 2px; font-size: 0.9rem;
   }
 
   .inline-alert {
@@ -179,31 +171,29 @@
   }
 
   .btn-gold {
-    width: 100%; padding: 12px; border: none; border-radius: 10px;
+    width: 100%; padding: 13px; border: none; border-radius: 10px;
     background: linear-gradient(135deg, #e2be4b, #b6891c); color: #120b1e;
-    font-weight: 800; font-size: 0.94rem; cursor: pointer; margin-bottom: 8px;
+    font-weight: 800; font-size: 0.95rem; cursor: pointer; margin-bottom: 8px; min-height: 46px;
   }
   .btn-add-extra {
-    width: 100%; padding: 11px; border: 1.5px solid var(--gold); border-radius: 10px;
+    width: 100%; padding: 12px; border: 1.5px solid var(--gold); border-radius: 10px;
     background: #2b184a; color: var(--gold-soft); font-weight: 800; font-size: 0.9rem;
-    cursor: pointer; margin-top: 2px;
+    cursor: pointer; margin-top: 2px; min-height: 44px;
   }
-  .btn-add-extra:hover { background: #37205e; }
-
   .btn-ai {
-    width: 100%; padding: 11px 14px; border: 1px solid var(--gold); border-radius: 10px;
+    width: 100%; padding: 12px 14px; border: 1px solid var(--gold); border-radius: 10px;
     background: linear-gradient(135deg, #321d54, #22123b); color: var(--gold-soft);
     font-weight: 700; font-size: 0.88rem; cursor: pointer; margin-bottom: 8px;
-    display: flex; align-items: center; justify-content: center; gap: 8px;
+    display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px;
   }
   .btn-meta {
-    width: 100%; padding: 11px 14px; border: 1px solid #3897f0; border-radius: 10px;
+    width: 100%; padding: 12px 14px; border: 1px solid #3897f0; border-radius: 10px;
     background: linear-gradient(135deg, rgba(0,129,251,0.22), rgba(0,85,180,0.28)); color: #b8dcff;
-    font-weight: 700; font-size: 0.86rem; cursor: pointer; margin-bottom: 8px;
-    display: flex; align-items: center; justify-content: center; gap: 8px;
+    font-weight: 700; font-size: 0.88rem; cursor: pointer; margin-bottom: 8px;
+    display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px;
   }
   .btn-canva {
-    display: block; width: 100%; padding: 11px 14px; border: 1px solid var(--canva); border-radius: 10px;
+    display: block; width: 100%; padding: 12px 14px; border: 1px solid var(--canva); border-radius: 10px;
     background: linear-gradient(135deg, rgba(0,196,204,0.18), rgba(125,42,232,0.22)); color: #b8f8fb;
     font-weight: 700; font-size: 0.86rem; text-align: center; text-decoration: none; margin-top: 10px;
   }
@@ -211,313 +201,153 @@
 
   /* GENERADOR VISUAL DE IMAGEN CON EL PROMPT DE LA IA + ACCIONES */
   .ai-render-stage {
-    margin-top: 12px;
-    background: #0d0718;
-    border: 1px solid #3c5d99;
-    border-radius: 12px;
-    padding: 12px;
+    margin-top: 12px; background: #0d0718; border: 1px solid #3c5d99;
+    border-radius: 12px; padding: 12px;
   }
   .ai-render-frame {
-    width: 100%;
-    min-height: 195px;
-    border-radius: 10px;
-    background: #170d26;
-    border: 1px dashed rgba(212, 175, 55, 0.45);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 12px;
-    text-align: center;
-    margin-bottom: 10px;
-    position: relative;
+    width: 100%; min-height: 175px; border-radius: 10px; background: #170d26;
+    border: 1px dashed rgba(212, 175, 55, 0.45); display: flex; flex-direction: column;
+    align-items: center; justify-content: center; padding: 12px; text-align: center; margin-bottom: 10px;
   }
   .ai-render-frame img {
-    max-width: 100%;
-    max-height: 220px;
-    border-radius: 8px;
-    object-fit: contain;
+    max-width: 100%; max-height: 210px; border-radius: 8px; object-fit: contain;
     box-shadow: 0 8px 20px rgba(0,0,0,0.45);
   }
-  .ai-render-meta {
-    font-size: 0.72rem;
-    color: var(--gold-soft);
-    margin-top: 6px;
-    font-weight: 600;
-  }
-  .ai-action-row {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-  }
-  @media (max-width: 600px) { .ai-action-row { grid-template-columns: 1fr; } }
+  .ai-render-meta { font-size: 0.72rem; color: var(--gold-soft); margin-top: 6px; font-weight: 600; }
+  .ai-action-row { display: grid; grid-template-columns: 1fr; gap: 8px; }
+  @media (min-width: 560px) { .ai-action-row { grid-template-columns: repeat(3, 1fr); } }
   .btn-act-regen {
-    padding: 9px 10px;
-    border-radius: 8px;
-    border: 1px solid #3897f0;
-    background: rgba(0, 129, 251, 0.2);
-    color: #cce5ff;
-    font-weight: 700;
-    font-size: 0.78rem;
-    cursor: pointer;
+    padding: 10px; border-radius: 8px; border: 1px solid #3897f0;
+    background: rgba(0, 129, 251, 0.2); color: #cce5ff; font-weight: 700; font-size: 0.8rem; cursor: pointer; min-height: 42px;
   }
   .btn-act-dl {
-    padding: 9px 10px;
-    border-radius: 8px;
-    border: none;
-    background: linear-gradient(135deg, #e2be4b, #b6891c);
-    color: #120b1e;
-    font-weight: 800;
-    font-size: 0.78rem;
-    cursor: pointer;
+    padding: 10px; border-radius: 8px; border: none;
+    background: linear-gradient(135deg, #e2be4b, #b6891c); color: #120b1e; font-weight: 800; font-size: 0.8rem; cursor: pointer; min-height: 42px;
   }
   .btn-act-wa {
-    padding: 9px 10px;
-    border-radius: 8px;
-    border: 1px solid #25d366;
-    background: rgba(37, 211, 102, 0.16);
-    color: #7bed9f;
-    font-weight: 700;
-    font-size: 0.78rem;
-    cursor: pointer;
+    padding: 10px; border-radius: 8px; border: 1px solid #25d366;
+    background: rgba(37, 211, 102, 0.16); color: #7bed9f; font-weight: 700; font-size: 0.8rem; cursor: pointer; min-height: 42px;
   }
 
   /* VIDRIERA / CARRUSEL MERCADO LIBRE ARGENTINA */
   .ml-showcase {
-    grid-column: 1 / -1;
-    margin-top: 20px;
+    grid-column: 1 / -1; margin-top: 12px;
     background: linear-gradient(145deg, rgba(255, 230, 0, 0.10), rgba(30, 21, 56, 0.95));
-    border: 1.5px solid rgba(255, 230, 0, 0.55);
-    border-radius: 14px;
-    padding: 18px;
+    border: 1.5px solid rgba(255, 230, 0, 0.55); border-radius: 14px; padding: 14px;
   }
+  @media (min-width: 768px) { .ml-showcase { padding: 18px; } }
   .ml-showcase-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    flex-wrap: wrap;
-    margin-bottom: 14px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; flex-wrap: wrap; margin-bottom: 12px;
   }
   .ml-ar-tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: rgba(116, 172, 223, 0.2);
-    border: 1px solid rgba(116, 172, 223, 0.65);
-    color: #d7ecff;
-    font-size: 0.76rem;
-    font-weight: 800;
-    padding: 4px 10px;
-    border-radius: 20px;
-    margin-bottom: 6px;
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(116, 172, 223, 0.2); border: 1px solid rgba(116, 172, 223, 0.65);
+    color: #d7ecff; font-size: 0.74rem; font-weight: 800; padding: 4px 10px; border-radius: 20px; margin-bottom: 6px;
   }
-  .ml-showcase-title {
-    margin: 0 0 4px;
-    color: #ffe600;
-    font-size: 1.02rem;
-    font-weight: 800;
-  }
-  .ml-showcase-sub {
-    margin: 0;
-    color: var(--muted);
-    font-size: 0.82rem;
-    line-height: 1.4;
-  }
-  .ml-head-actions {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
+  .ml-showcase-title { margin: 0 0 4px; color: #ffe600; font-size: 0.98rem; font-weight: 800; }
+  .ml-showcase-sub { margin: 0; color: var(--muted); font-size: 0.8rem; line-height: 1.4; }
+  .ml-head-actions { display: flex; gap: 8px; flex-wrap: wrap; width: 100%; }
+  @media (min-width: 768px) { .ml-head-actions { width: auto; } }
   .btn-ml {
     background: #ffe600; color: #1a1a1a; font-weight: 800; font-size: 0.82rem;
-    padding: 10px 14px; border-radius: 8px; text-decoration: none; white-space: nowrap;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.25); display: inline-flex; align-items: center; gap: 6px;
+    padding: 10px 14px; border-radius: 8px; text-decoration: none;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25); display: inline-flex; align-items: center; justify-content: center; gap: 6px; flex: 1; min-height: 42px;
   }
-  .btn-ml:hover { background: #fff059; }
   .btn-ml-sec {
     background: rgba(255, 230, 0, 0.14); color: #ffe600; border: 1px solid rgba(255, 230, 0, 0.5);
     font-weight: 700; font-size: 0.8rem; padding: 9px 12px; border-radius: 8px; text-decoration: none;
-    white-space: nowrap; display: inline-flex; align-items: center; gap: 6px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px; flex: 1; min-height: 42px;
   }
-  .btn-ml-sec:hover { background: rgba(255, 230, 0, 0.24); }
 
-  /* CARRUSEL HORIZONTAL CON PREVIEWS */
-  .ml-carousel-wrap {
-    position: relative;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
+  .ml-carousel-wrap { position: relative; display: flex; align-items: center; gap: 8px; }
   .ml-carousel-track {
-    display: flex;
-    gap: 12px;
-    overflow-x: auto;
-    scroll-behavior: smooth;
-    padding: 4px 2px 10px;
-    width: 100%;
-    scrollbar-width: thin;
-    scrollbar-color: var(--gold) var(--field);
+    display: flex; gap: 10px; overflow-x: auto; scroll-behavior: smooth;
+    padding: 4px 2px 10px; width: 100%; -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin; scrollbar-color: var(--gold) var(--field);
   }
-  .ml-carousel-track::-webkit-scrollbar { height: 6px; }
-  .ml-carousel-track::-webkit-scrollbar-track { background: var(--field); border-radius: 6px; }
-  .ml-carousel-track::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 6px; }
-
   .ml-card {
-    flex: 0 0 185px;
-    background: #140c24;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    text-decoration: none;
-    color: var(--text);
-    transition: transform 0.2s, border-color 0.2s;
+    flex: 0 0 162px; background: #140c24; border: 1px solid var(--border);
+    border-radius: 12px; overflow: hidden; display: flex; flex-direction: column;
+    text-decoration: none; color: var(--text);
   }
-  .ml-card:hover {
-    transform: translateY(-3px);
-    border-color: #ffe600;
-  }
+  @media (min-width: 768px) { .ml-card { flex: 0 0 185px; } }
   .ml-card-thumb {
-    width: 100%;
-    height: 118px;
-    background: radial-gradient(circle at center, #2d1c4d, #180e2b);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 10px;
-    position: relative;
+    width: 100%; height: 102px; background: radial-gradient(circle at center, #2d1c4d, #180e2b);
+    display: flex; align-items: center; justify-content: center; padding: 10px; position: relative;
   }
-  .ml-card-thumb img {
-    max-width: 82%;
-    max-height: 92px;
-    object-fit: contain;
-    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.35));
-  }
-  .ml-card-emoji {
-    font-size: 2.6rem;
-    line-height: 1;
-  }
+  .ml-card-thumb img { max-width: 82%; max-height: 82px; object-fit: contain; }
+  .ml-card-emoji { font-size: 2.3rem; line-height: 1; }
   .ml-card-badge {
-    position: absolute;
-    top: 7px;
-    left: 7px;
-    background: rgba(255, 230, 0, 0.92);
-    color: #161616;
-    font-size: 0.62rem;
-    font-weight: 800;
-    padding: 2px 7px;
-    border-radius: 6px;
-    text-transform: uppercase;
+    position: absolute; top: 7px; left: 7px; background: rgba(255, 230, 0, 0.92);
+    color: #161616; font-size: 0.62rem; font-weight: 800; padding: 2px 7px; border-radius: 6px; text-transform: uppercase;
   }
-  .ml-card-body {
-    padding: 10px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    flex: 1;
-  }
-  .ml-card-title {
-    font-size: 0.8rem;
-    font-weight: 700;
-    color: var(--gold-soft);
-    margin-bottom: 4px;
-    line-height: 1.3;
-  }
-  .ml-card-desc {
-    font-size: 0.72rem;
-    color: var(--muted);
-    line-height: 1.35;
-    margin-bottom: 8px;
-  }
+  .ml-card-body { padding: 10px; display: flex; flex-direction: column; justify-content: space-between; flex: 1; }
+  .ml-card-title { font-size: 0.8rem; font-weight: 700; color: var(--gold-soft); margin-bottom: 4px; line-height: 1.3; }
+  .ml-card-desc { font-size: 0.72rem; color: var(--muted); line-height: 1.35; margin-bottom: 8px; }
   .ml-card-cta {
-    display: block;
-    text-align: center;
-    background: rgba(255, 230, 0, 0.16);
-    border: 1px solid rgba(255, 230, 0, 0.45);
-    color: #ffe600;
-    font-size: 0.72rem;
-    font-weight: 800;
-    padding: 5px 8px;
-    border-radius: 6px;
+    display: block; text-align: center; background: rgba(255, 230, 0, 0.16);
+    border: 1px solid rgba(255, 230, 0, 0.45); color: #ffe600; font-size: 0.72rem; font-weight: 800; padding: 6px 8px; border-radius: 6px;
   }
   .car-nav-btn {
-    background: var(--panel-soft);
-    border: 1px solid var(--gold);
-    color: var(--gold-soft);
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    font-weight: 900;
-    cursor: pointer;
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    background: var(--panel-soft); border: 1px solid var(--gold); color: var(--gold-soft);
+    width: 34px; height: 34px; border-radius: 50%; font-weight: 900; cursor: pointer; flex-shrink: 0;
+    display: none; align-items: center; justify-content: center;
   }
-  @media (max-width: 650px) { .car-nav-btn { display: none; } }
+  @media (min-width: 650px) { .car-nav-btn { display: flex; } }
 
   .btn-wa {
-    width: 100%; padding: 11px 14px; border: 1px solid #25d366; border-radius: 10px;
-    background: rgba(37, 211, 102, 0.14); color: #7bed9f;
-    font-weight: 700; font-size: 0.88rem; cursor: pointer; margin-bottom: 8px;
+    width: 100%; padding: 12px 14px; border: 1px solid #25d366; border-radius: 10px;
+    background: rgba(37, 211, 102, 0.14); color: #7bed9f; font-weight: 700; font-size: 0.88rem; cursor: pointer; margin-bottom: 8px; min-height: 44px;
   }
   .btn-ghost {
-    width: 100%; padding: 9px; border: 1px solid var(--border); border-radius: 10px;
-    background: transparent; color: var(--muted); font-weight: 600; font-size: 0.82rem;
-    cursor: pointer; margin-top: 4px;
+    width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 10px;
+    background: transparent; color: var(--muted); font-weight: 600; font-size: 0.82rem; cursor: pointer; margin-top: 4px; min-height: 42px;
   }
 
   .preview-col { display: flex; flex-direction: column; align-items: center; width: 100%; }
 
   /* 1. CAJA Y COSTOS */
   #box-container-wrapper {
-    background: #170d26; padding: 20px; border-radius: 14px; border: 1px solid var(--border);
-    display: flex; align-items: center; justify-content: center; min-height: 360px; width: 100%;
+    background: #170d26; padding: 14px; border-radius: 14px; border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center; min-height: 290px; width: 100%; overflow: hidden;
   }
+  @media (min-width: 768px) { #box-container-wrapper { padding: 20px; min-height: 360px; } }
   #box-preview {
-    width: 310px; height: 310px; border-radius: 12px; padding: 18px; position: relative;
-    background: #f4ece1; border: 12px solid #d6c0a1; color: #221811;
-    display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
+    width: 250px; height: 250px; max-width: 100%; border-radius: 12px; padding: 14px; position: relative;
+    background: #f4ece1; border: 10px solid #d6c0a1; color: #221811;
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;
     align-content: center; justify-items: center;
     box-shadow: inset 0 0 30px rgba(0,0,0,0.18), 0 10px 30px rgba(0,0,0,0.35);
     transition: all 0.25s ease;
   }
-  #box-preview.size-chica { width: 255px; height: 255px; padding: 12px; gap: 8px; }
-  #box-preview.size-mediana { width: 310px; height: 310px; }
-  #box-preview.size-grande { width: 365px; height: 365px; padding: 22px; gap: 12px; }
-  #box-preview.size-personalizada { width: 340px; height: 340px; padding: 20px; gap: 11px; }
+  @media (min-width: 768px) {
+    #box-preview { width: 310px; height: 310px; padding: 18px; border-width: 12px; gap: 10px; }
+    #box-preview.size-chica { width: 255px; height: 255px; padding: 12px; gap: 8px; }
+    #box-preview.size-mediana { width: 310px; height: 310px; }
+    #box-preview.size-grande { width: 365px; height: 365px; padding: 22px; gap: 12px; }
+    #box-preview.size-personalizada { width: 340px; height: 340px; padding: 20px; gap: 11px; }
+  }
 
   #ribbon-badge {
-    position: absolute; top: -12px; right: 18px; background: #6b2d5c; color: #ffffff;
-    font-size: 0.72rem; font-weight: 700; padding: 4px 12px; border-radius: 0 0 8px 8px; z-index: 10;
+    position: absolute; top: -11px; right: 14px; background: #6b2d5c; color: #ffffff;
+    font-size: 0.7rem; font-weight: 700; padding: 3px 10px; border-radius: 0 0 8px 8px; z-index: 10;
   }
   #size-badge {
-    position: absolute; bottom: -12px; left: 50%; transform: translateX(-50%);
-    background: #d4af37; color: #120b1e; font-size: 0.7rem; font-weight: 800;
-    padding: 3px 12px; border-radius: 20px; z-index: 10; white-space: nowrap;
+    position: absolute; bottom: -11px; left: 50%; transform: translateX(-50%);
+    background: #d4af37; color: #120b1e; font-size: 0.68rem; font-weight: 800;
+    padding: 3px 10px; border-radius: 20px; z-index: 10; white-space: nowrap; max-width: 95%; overflow: hidden; text-overflow: ellipsis;
   }
 
   .box-item-real {
     background: rgba(255, 255, 255, 0.88); border-radius: 10px; width: 100%; height: 100%;
-    min-height: 84px; display: flex; flex-direction: column; align-items: center; justify-content: center;
-    padding: 5px; box-shadow: 0 4px 10px rgba(0,0,0,0.08); border: 1px solid rgba(255,255,255,0.95);
-    position: relative;
+    min-height: 70px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 4px; box-shadow: 0 4px 10px rgba(0,0,0,0.08); border: 1px solid rgba(255,255,255,0.95);
   }
-  .box-item-real.is-extra {
-    border: 1.5px dashed #b5891d; background: #fffdf5;
-  }
-  .box-item-real img {
-    width: 80%; height: 60px; object-fit: contain; margin-bottom: 3px; filter: drop-shadow(0 3px 6px rgba(0,0,0,0.16));
-  }
-  .box-item-real .fallback-emoji { display: none; font-size: 1.8rem; line-height: 1.2; margin-bottom: 3px; }
+  .box-item-real.is-extra { border: 1.5px dashed #b5891d; background: #fffdf5; }
+  .box-item-real img { width: 80%; height: 50px; object-fit: contain; margin-bottom: 2px; }
+  .box-item-real .fallback-emoji { display: none; font-size: 1.5rem; line-height: 1.1; margin-bottom: 2px; }
   .box-item-real span.item-title { font-size: 0.66rem; font-weight: 700; color: #2a1b4e; text-align: center; }
-
-  .size-chica .box-item-real { min-height: 70px; }
-  .size-chica .box-item-real img { height: 44px; }
-  .size-grande .box-item-real { min-height: 102px; }
-  .size-grande .box-item-real img { height: 76px; }
 
   .guide-card {
     width: 100%; margin-top: 14px; background: var(--field); border: 1px solid var(--border);
@@ -530,7 +360,8 @@
   .guide-status.ok { background: rgba(46, 204, 113, 0.14); color: #7bed9f; border: 1px solid rgba(46, 204, 113, 0.35); }
   .guide-status.warn { background: rgba(243, 156, 18, 0.16); color: #ffd180; border: 1px solid rgba(243, 156, 18, 0.4); }
 
-  .metrics-box { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; }
+  .metrics-box { display: grid; grid-template-columns: 1fr; gap: 8px; margin: 10px 0; }
+  @media (min-width: 480px) { .metrics-box { grid-template-columns: repeat(3, 1fr); } }
   .metric-pill {
     background: var(--panel-soft); border: 1px solid var(--border); border-radius: 8px;
     padding: 8px; text-align: center;
@@ -543,7 +374,7 @@
 
   .batch-box { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border); }
   .batch-row { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
-  .batch-row input { width: 80px; margin-bottom: 0; text-align: center; }
+  .batch-row input { width: 84px; margin-bottom: 0; text-align: center; }
 
   /* PANEL IA META EN CELULAR */
   .meta-ai-box {
@@ -555,12 +386,12 @@
   .meta-prompt-text {
     background: #0a101d; border: 1px solid #254370; border-radius: 8px; padding: 10px;
     color: #e3f0ff; font-family: monospace; font-size: 0.76rem; line-height: 1.4;
-    margin-bottom: 10px; user-select: all;
+    margin-bottom: 10px; user-select: all; word-break: break-word;
   }
 
   /* 2. TARJETA */
   #card-preview {
-    width: 320px; min-height: 410px; padding: 26px; border-radius: 12px;
+    width: 100%; max-width: 320px; min-height: 360px; padding: 20px; border-radius: 12px;
     background: #2a1346; color: #f7e7b4; border: 3px double #d4af37;
     display: flex; flex-direction: column; justify-content: space-between; text-align: center;
     position: relative; overflow: hidden;
@@ -571,28 +402,28 @@
   }
   #card-preview > * { position: relative; z-index: 1; }
   #card-preview .top-label { font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase; opacity: 0.9; }
-  #card-preview .to-text { font-family: Georgia, serif; font-size: 1.7rem; margin: 12px 0; }
-  #card-preview .msg-text { font-style: italic; line-height: 1.5; font-size: 0.98rem; }
-  #card-preview .from-text { font-weight: 700; margin-top: 16px; font-size: 0.95rem; }
+  #card-preview .to-text { font-family: Georgia, serif; font-size: 1.5rem; margin: 12px 0; word-break: break-word; }
+  #card-preview .msg-text { font-style: italic; line-height: 1.5; font-size: 0.95rem; word-break: break-word; }
+  #card-preview .from-text { font-weight: 700; margin-top: 16px; font-size: 0.92rem; }
 
   /* 3. TAGS Y FAJA IMPRIMIBLE */
   #print-sheet {
-    width: 340px; background: #ffffff; color: #2b1d14; border-radius: 10px;
-    padding: 18px; border: 2px solid #d4af37; text-align: center;
+    width: 100%; max-width: 340px; background: #ffffff; color: #2b1d14; border-radius: 10px;
+    padding: 16px; border: 2px solid #d4af37; text-align: center;
   }
   .sheet-title { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 1.5px; color: #8c6239; margin-bottom: 12px; font-weight: 700; }
-  .tags-row { display: flex; justify-content: center; gap: 14px; margin-bottom: 16px; }
+  .tags-row { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
   .round-tag {
-    width: 125px; height: 125px; border-radius: 50%; border: 2px dashed #b5891d;
-    background: #faf4eb; padding: 12px; display: flex; flex-direction: column;
+    width: 118px; height: 118px; border-radius: 50%; border: 2px dashed #b5891d;
+    background: #faf4eb; padding: 10px; display: flex; flex-direction: column;
     align-items: center; justify-content: center; position: relative;
   }
   .round-tag::before {
     content: ''; width: 8px; height: 8px; border-radius: 50%; border: 1px solid #8c6239;
     position: absolute; top: 8px;
   }
-  .round-tag strong { font-family: Georgia, serif; font-size: 0.82rem; color: #2a1346; margin-top: 6px; }
-  .round-tag span { font-size: 0.66rem; color: #5c4332; margin-top: 3px; }
+  .round-tag strong { font-family: Georgia, serif; font-size: 0.8rem; color: #2a1346; margin-top: 6px; }
+  .round-tag span { font-size: 0.65rem; color: #5c4332; margin-top: 3px; }
   .round-tag small { font-size: 0.62rem; color: #8c6239; font-weight: 700; margin-top: 4px; }
 
   .belly-band {
@@ -600,25 +431,25 @@
     padding: 14px 12px; border-radius: 6px; text-align: center;
   }
   .belly-band .band-top { font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase; color: #d4af37; }
-  .belly-band .band-main { font-family: Georgia, serif; font-size: 1.15rem; margin: 4px 0; }
+  .belly-band .band-main { font-family: Georgia, serif; font-size: 1.1rem; margin: 4px 0; }
   .belly-band .band-sub { font-size: 0.72rem; opacity: 0.9; }
 
-  /* 4. FLYER Y CATÁLOGO WHATSAPP */
+  /* 4. FLYER Y CATALOGO WHATSAPP */
   #flyer-preview {
-    width: 330px; min-height: 450px; padding: 20px; border-radius: 12px;
+    width: 100%; max-width: 330px; min-height: 420px; padding: 18px; border-radius: 12px;
     background: #faf4eb; color: #2b1d14; border: 2px solid #c59b27; text-align: center;
   }
   #flyer-preview .f-brand { font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; font-weight: 800; color: #8b5e34; }
-  #flyer-preview .f-name { font-family: Georgia, serif; font-size: 1.35rem; margin: 6px 0; }
+  #flyer-preview .f-name { font-family: Georgia, serif; font-size: 1.3rem; margin: 6px 0; }
   #flyer-preview .f-photo {
-    width: 100%; height: 205px; border-radius: 10px; background: #170d26;
+    width: 100%; height: 185px; border-radius: 10px; background: #170d26;
     display: flex; align-items: center; justify-content: center; overflow: hidden;
     margin: 10px 0; color: #6f5a47; font-size: 0.85rem;
   }
   #flyer-preview .f-photo img { width: 100%; height: 100%; object-fit: cover; }
   #flyer-preview .f-price {
     display: inline-block; background: #2b1d14; color: #f3e5ab;
-    padding: 6px 18px; border-radius: 20px; font-weight: 800; font-size: 1.08rem; margin: 6px 0;
+    padding: 6px 18px; border-radius: 20px; font-weight: 800; font-size: 1.05rem; margin: 6px 0;
   }
   #flyer-preview .f-desc { font-size: 0.82rem; line-height: 1.45; color: #4e3a2d; margin: 8px 0; }
   #flyer-preview .f-wa {
@@ -638,48 +469,179 @@
   .cat-item:last-child { border-bottom: none; }
   .cat-del {
     background: none; border: 1px solid #5c2838; color: #ff8a95; border-radius: 6px;
-    padding: 2px 7px; cursor: pointer; font-size: 0.72rem;
+    padding: 4px 8px; cursor: pointer; font-size: 0.74rem;
   }
   .quote-preview {
     width: 100%; margin-top: 12px; background: #140b24; border: 1px dashed var(--gold);
-    border-radius: 10px; padding: 12px; font-size: 0.78rem; color: var(--muted); white-space: pre-line;
+    border-radius: 10px; padding: 12px; font-size: 0.78rem; color: var(--muted); white-space: pre-line; word-break: break-word;
   }
 
-  /* 5. AGENDA DE SEÑAS Y PEDIDOS */
+  /* 5. AGENDA DE SENAS Y PEDIDOS */
   .order-card {
     background: var(--field); border: 1px solid var(--border); border-radius: 10px;
     padding: 12px; margin-bottom: 10px; font-size: 0.84rem;
   }
-  .order-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+  .order-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
   .order-top strong { color: var(--gold-soft); font-size: 0.95rem; }
   .order-badge {
     background: rgba(212, 175, 55, 0.16); color: var(--gold-soft); border: 1px solid var(--gold);
     padding: 2px 8px; border-radius: 12px; font-size: 0.72rem; font-weight: 700;
   }
-  .order-actions { display: flex; gap: 8px; margin-top: 8px; }
+  .order-actions { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
   .btn-mini-wa {
     background: rgba(37, 211, 102, 0.15); border: 1px solid #25d366; color: #7bed9f;
-    padding: 5px 10px; border-radius: 6px; font-size: 0.75rem; font-weight: 700; cursor: pointer;
+    padding: 6px 10px; border-radius: 6px; font-size: 0.76rem; font-weight: 700; cursor: pointer;
   }
   .btn-mini-del {
     background: transparent; border: 1px solid #5c2838; color: #ff8a95;
-    padding: 5px 10px; border-radius: 6px; font-size: 0.75rem; cursor: pointer;
+    padding: 6px 10px; border-radius: 6px; font-size: 0.76rem; cursor: pointer;
   }
 </style>
+
+<style id="mobile-refinement-patch">
+  @media (max-width: 767px) {
+    html, body {
+      max-width: 100vw !important;
+      overflow-x: hidden !important;
+      padding: 8px !important;
+    }
+    .mb-wrap {
+      width: 100% !important;
+      max-width: 100% !important;
+    }
+    .mb-header {
+      margin-bottom: 12px !important;
+    }
+    .mb-title {
+      font-size: 1.32rem !important;
+      line-height: 1.2 !important;
+    }
+    .mb-sub {
+      font-size: 0.83rem !important;
+    }
+    .free-trial-bar {
+      padding: 12px !important;
+      gap: 10px !important;
+    }
+    .free-actions {
+      width: 100% !important;
+      gap: 6px !important;
+    }
+    .attempts-pill {
+      width: 100% !important;
+      text-align: center !important;
+      font-size: 0.78rem !important;
+    }
+    .btn-reset-trial, .btn-buy-upsell {
+      flex: 1 1 auto !important;
+      text-align: center !important;
+      font-size: 0.8rem !important;
+      padding: 9px 10px !important;
+      min-height: 42px !important;
+    }
+    .mb-tabs {
+      display: flex !important;
+      flex-wrap: nowrap !important;
+      overflow-x: auto !important;
+      -webkit-overflow-scrolling: touch !important;
+      justify-content: flex-start !important;
+      gap: 6px !important;
+      padding-bottom: 6px !important;
+      margin-bottom: 12px !important;
+    }
+    .mb-tab {
+      flex: 0 0 auto !important;
+      font-size: 0.78rem !important;
+      padding: 9px 12px !important;
+      min-height: 40px !important;
+    }
+    .mb-grid.active {
+      display: grid !important;
+      grid-template-columns: 1fr !important;
+      gap: 16px !important;
+      padding: 12px !important;
+      border-radius: 12px !important;
+    }
+    .row-2, .row-3, .size-row, .items-list, .metrics-box, .ai-action-row {
+      grid-template-columns: 1fr !important;
+      gap: 8px !important;
+    }
+    .size-row, .items-list {
+      grid-template-columns: repeat(2, 1fr) !important;
+    }
+    input[type="text"], input[type="number"], input[type="date"], textarea, select {
+      font-size: 16px !important;
+      padding: 10px 11px !important;
+      min-height: 44px !important;
+      max-width: 100% !important;
+    }
+    button, .btn-gold, .btn-add-extra, .btn-ai, .btn-meta, .btn-wa, .btn-ghost, .btn-canva, .btn-ml, .btn-ml-sec {
+      max-width: 100% !important;
+      white-space: normal !important;
+      word-break: break-word !important;
+      line-height: 1.25 !important;
+    }
+    #box-container-wrapper {
+      padding: 10px !important;
+      min-height: 250px !important;
+    }
+    #box-preview {
+      width: 230px !important;
+      height: 230px !important;
+      padding: 10px !important;
+      border-width: 8px !important;
+      gap: 6px !important;
+    }
+    .box-item-real {
+      min-height: 60px !important;
+      padding: 3px !important;
+    }
+    .box-item-real img {
+      height: 40px !important;
+    }
+    #card-preview, #print-sheet, #flyer-preview {
+      width: 100% !important;
+      max-width: 100% !important;
+    }
+    .tags-row {
+      gap: 8px !important;
+    }
+    .round-tag {
+      width: 106px !important;
+      height: 106px !important;
+      padding: 8px !important;
+    }
+    .ml-showcase {
+      padding: 12px !important;
+    }
+    .ml-head-actions {
+      flex-direction: column !important;
+      width: 100% !important;
+    }
+    .ml-card {
+      flex: 0 0 150px !important;
+    }
+    .meta-prompt-text, .quote-preview {
+      font-size: 0.72rem !important;
+      overflow-wrap: anywhere !important;
+    }
+  }
+</style>
+
 </head>
 <body>
 
-<!-- MODAL GUÍA RÁPIDA EN 1 MINUTO -->
-<div id="help-modal" onclick="if(event.target===this) toggleHelp(false)">
+<!-- MODAL GUIA RAPIDA EN 1 MINUTO -->
+<div id="help-modal">
   <div class="help-card">
     <h3>¿Cómo probar MagicalBoxes™ Studio gratis (5 intentos)?</h3>
     <ol class="help-steps">
-      <li><strong>Probá antes de comprar (5 intentos):</strong> Tenés 5 intentos gratuitos para generar imágenes con el prompt armado por la IA, descargarlas, usarlas en WhatsApp o volver a generarlas.</li>
+      <li><strong>Probá antes de comprar (5 intentos):</strong> Tenés 5 intentos gratuitos para generar imágenes con el prompt armado por la IA, descargarlas, usarlas para WhatsApp o volver a generarlas.</li>
       <li><strong>Generá con el prompt de la IA:</strong> Al tocar <em>"Generar imagen con prompt IA"</em>, se arma la imagen en base al prompt generado y se descuenta 1 intento.</li>
-      <li><strong>Descargá, usá en WhatsApp o volvé a generar:</strong> Desde la misma vista tenés botones para <em>Descargar</em>, <em>Usar en WhatsApp</em> (envía la imagen/texto o la aplica directo al flyer/WhatsApp) o <em>Volver a generar</em>.</li>
+      <li><strong>Descargá, usá para WhatsApp o volvé a generar:</strong> Desde la misma vista tenés botones para <em>Descargar</em>, <em>Usar para WhatsApp</em> o <em>Volver a generar</em>.</li>
       <li><strong>Conseguí tus materiales:</strong> En la vidriera inferior de cada sección podés ver y conseguir los materiales de Manualidades y Peluches si estás en Argentina.</li>
     </ol>
-    <button type="button" class="btn-gold" onclick="toggleHelp(false)">¡Entendido, empezar a probar!</button>
+    <button type="button" class="btn-gold" id="btn-close-help">¡Entendido, empezar a probar!</button>
   </div>
 </div>
 
@@ -687,7 +649,7 @@
   <div class="mb-header">
     <div class="mb-top-bar">
       <div class="mb-brand-pill">Aprende Digital™ · Acceso Free de Prueba</div>
-      <button type="button" class="mb-help-btn" onclick="toggleHelp(true)">❓ Guía rápida (1 min)</button>
+      <button type="button" class="mb-help-btn" id="btn-open-help">❓ Guía rápida (1 min)</button>
     </div>
     <h1 class="mb-title">Estudio Interactivo MagicalBoxes™</h1>
     <p class="mb-sub">Probá antes de comprar con 5 intentos gratis: generá imágenes con el prompt de la IA, descargalas, usalas en WhatsApp o volvé a generarlas.</p>
@@ -698,21 +660,21 @@
     <div>
       <div class="free-badge">Acceso Free · Pruébalo antes de comprar</div>
       <h4 class="free-title">Probá el generador con el prompt de la IA antes de comprar</h4>
-      <p class="free-desc" id="free-status-msg">Incluye 5 intentos gratuitos para generar imágenes desde el prompt de la IA, descargarlas, usarlas en WhatsApp o volver a generarlas.</p>
+      <p class="free-desc" id="free-status-msg">Incluye 5 intentos gratuitos para generar imágenes desde el prompt de la IA, descargarlas, usarlas para WhatsApp o volver a generarlas.</p>
     </div>
     <div class="free-actions">
       <div class="attempts-pill" id="attempts-counter">Intentos gratis restantes: 5 / 5</div>
-      <button type="button" class="btn-reset-trial" onclick="resetFreeAttempts()">Reiniciar 5 intentos</button>
+      <button type="button" class="btn-reset-trial" id="btn-reset-trial">Reiniciar 5 intentos</button>
       <a class="btn-buy-upsell" href="https://magicaboxes.impultienda.ar/checkout" target="_blank" rel="noopener noreferrer">Comprar acceso completo →</a>
     </div>
   </div>
 
   <div class="mb-tabs">
-    <button class="mb-tab active" onclick="showTab('p-box', this)">1. Caja, Extras y Meta AI</button>
-    <button class="mb-tab" onclick="showTab('p-card', this)">2. Tarjeta con IA y Canva</button>
-    <button class="mb-tab" onclick="showTab('p-tags', this)">3. Tags y Faja Imprimible</button>
-    <button class="mb-tab" onclick="showTab('p-flyer', this)">4. Flyer y Catálogo WA</button>
-    <button type="button" class="mb-tab" onclick="showTab('p-orders', this)">5. Agenda de Señas</button>
+    <button type="button" class="mb-tab active" data-tab-target="p-box">1. Caja, Extras y Meta AI</button>
+    <button type="button" class="mb-tab" data-tab-target="p-card">2. Tarjeta con IA y Canva</button>
+    <button type="button" class="mb-tab" data-tab-target="p-tags">3. Tags y Faja Imprimible</button>
+    <button type="button" class="mb-tab" data-tab-target="p-flyer">4. Flyer y Catálogo WA</button>
+    <button type="button" class="mb-tab" data-tab-target="p-orders">5. Agenda de Señas</button>
   </div>
 
   <!-- BLOQUE 1: CAJA, EXTRAS Y COSTOS -->
@@ -720,10 +682,10 @@
     <div>
       <label>1. Tamaño de la caja</label>
       <div class="size-row">
-        <button type="button" class="size-btn" onclick="setBoxSize('chica', 'Chica · 15×15 cm', this)">Chica<br><small>15×15 cm (máx. 3)</small></button>
-        <button type="button" class="size-btn active" onclick="setBoxSize('mediana', 'Mediana · 22×22 cm', this)">Mediana<br><small>22×22 cm (máx. 5)</small></button>
-        <button type="button" class="size-btn" onclick="setBoxSize('grande', 'Grande · 30×30 cm', this)">Grande<br><small>30×30 cm (máx. 6)</small></button>
-        <button type="button" class="size-btn" onclick="setBoxSize('personalizada', '', this)">✏️ Personalizar<br><small>Medida a elección</small></button>
+        <button type="button" class="size-btn" data-size-key="chica" data-size-label="Chica · 15×15 cm">Chica<br><small>15×15 cm (máx. 3)</small></button>
+        <button type="button" class="size-btn active" data-size-key="mediana" data-size-label="Mediana · 22×22 cm">Mediana<br><small>22×22 cm (máx. 5)</small></button>
+        <button type="button" class="size-btn" data-size-key="grande" data-size-label="Grande · 30×30 cm">Grande<br><small>30×30 cm (máx. 6)</small></button>
+        <button type="button" class="size-btn" data-size-key="personalizada" data-size-label="">✏️ Personalizar<br><small>Medida a elección</small></button>
       </div>
 
       <!-- CAMPO PERSONALIZAR MEDIDA DE LA CAJA -->
@@ -732,47 +694,47 @@
         <div class="row-3">
           <div>
             <label style="font-size:0.65rem">Ancho (cm)</label>
-            <input type="number" id="cust-w" value="25" min="8" max="80" oninput="applyCustomSize()">
+            <input type="number" id="cust-w" value="25" min="8" max="80">
           </div>
           <div>
             <label style="font-size:0.65rem">Largo (cm)</label>
-            <input type="number" id="cust-l" value="20" min="8" max="80" oninput="applyCustomSize()">
+            <input type="number" id="cust-l" value="20" min="8" max="80">
           </div>
           <div>
             <label style="font-size:0.65rem">Alto (cm)</label>
-            <input type="number" id="cust-h" value="10" min="4" max="50" oninput="applyCustomSize()">
+            <input type="number" id="cust-h" value="10" min="4" max="50">
           </div>
         </div>
         <div>
           <label style="font-size:0.65rem">¿Cuántos objetos entran cómodos en esta medida?</label>
-          <input type="number" id="cust-max" value="4" min="1" max="15" oninput="applyCustomSize()" style="margin-bottom:0">
+          <input type="number" id="cust-max" value="4" min="1" max="15" style="margin-bottom:0">
         </div>
       </div>
 
       <label>2. Color de la caja</label>
-      <div class="swatches">
-        <button type="button" class="swatch selected" style="background:#f4ece1" onclick="colorBox('#f4ece1','#d6c0a1','Crema Marfil', this)"></button>
-        <button type="button" class="swatch" style="background:#d9be96" onclick="colorBox('#d9be96','#a88354','Kraft Natural', this)"></button>
-        <button type="button" class="swatch" style="background:#363636" onclick="colorBox('#363636','#1b1b1b','Negro Mate', this)"></button>
-        <button type="button" class="swatch" style="background:#fce4ec" onclick="colorBox('#fce4ec','#e5989b','Rosa Empolvado', this)"></button>
+      <div class="swatches" id="box-color-swatches">
+        <button type="button" class="swatch selected" style="background:#f4ece1" data-box-bg="#f4ece1" data-box-border="#d6c0a1" data-box-name="Crema Marfil"></button>
+        <button type="button" class="swatch" style="background:#d9be96" data-box-bg="#d9be96" data-box-border="#a88354" data-box-name="Kraft Natural"></button>
+        <button type="button" class="swatch" style="background:#363636" data-box-bg="#363636" data-box-border="#1b1b1b" data-box-name="Negro Mate"></button>
+        <button type="button" class="swatch" style="background:#fce4ec" data-box-bg="#fce4ec" data-box-border="#e5989b" data-box-name="Rosa Empolvado"></button>
       </div>
 
       <label>3. Color del moño</label>
-      <div class="swatches">
-        <button type="button" class="swatch selected" style="background:#6b2d5c" onclick="colorRibbon('#6b2d5c','Moño Violeta', this)"></button>
-        <button type="button" class="swatch" style="background:#b5891d" onclick="colorRibbon('#b5891d','Moño Dorado', this)"></button>
-        <button type="button" class="swatch" style="background:#9e2a2b" onclick="colorRibbon('#9e2a2b','Moño Bordó', this)"></button>
-        <button type="button" class="swatch" style="background:#4a5759" onclick="colorRibbon('#4a5759','Moño Oliva', this)"></button>
+      <div class="swatches" id="ribbon-color-swatches">
+        <button type="button" class="swatch selected" style="background:#6b2d5c" data-ribbon-bg="#6b2d5c" data-ribbon-label="Moño Violeta"></button>
+        <button type="button" class="swatch" style="background:#b5891d" data-ribbon-bg="#b5891d" data-ribbon-label="Moño Dorado"></button>
+        <button type="button" class="swatch" style="background:#9e2a2b" data-ribbon-bg="#9e2a2b" data-ribbon-label="Moño Bordó"></button>
+        <button type="button" class="swatch" style="background:#4a5759" data-ribbon-bg="#4a5759" data-ribbon-label="Moño Oliva"></button>
       </div>
 
       <label>4. Ítems de la caja (tocá para poner o sacar)</label>
-      <div class="items-list">
-        <button type="button" class="item-btn active" data-item-btn="osito" onclick="togglePiece(this,'osito')">🧸 Osito</button>
-        <button type="button" class="item-btn active" data-item-btn="rosas" onclick="togglePiece(this,'rosas')">🌹 Rosas</button>
-        <button type="button" class="item-btn active" data-item-btn="bombones" onclick="togglePiece(this,'bombones')">🍫 Bombones</button>
-        <button type="button" class="item-btn" data-item-btn="champagne" onclick="togglePiece(this,'champagne')">🍾 Champagne</button>
-        <button type="button" class="item-btn" data-item-btn="sales" onclick="togglePiece(this,'sales')">🛁 Sales de baño</button>
-        <button type="button" class="item-btn" data-item-btn="tarjeta" onclick="togglePiece(this,'tarjeta')">💌 Tarjeta</button>
+      <div class="items-list" id="box-items-list">
+        <button type="button" class="item-btn active" data-piece-key="osito">🧸 Osito</button>
+        <button type="button" class="item-btn active" data-piece-key="rosas">🌹 Rosas</button>
+        <button type="button" class="item-btn active" data-piece-key="bombones">🍫 Bombones</button>
+        <button type="button" class="item-btn" data-piece-key="champagne">🍾 Champagne</button>
+        <button type="button" class="item-btn" data-piece-key="sales">🛁 Sales de baño</button>
+        <button type="button" class="item-btn" data-piece-key="tarjeta">💌 Tarjeta</button>
       </div>
 
       <label>5. Agregar objeto extra dentro de la caja</label>
@@ -780,7 +742,7 @@
         <div><input type="text" id="extra-name" placeholder="Ej: Vela de soja o Taza" style="margin-bottom:0"></div>
         <div><input type="number" id="extra-cost" placeholder="Costo $" min="0" step="100" style="margin-bottom:0"></div>
       </div>
-      <button type="button" class="btn-add-extra" onclick="addExtraItem()">+ Agregar objeto extra a la caja</button>
+      <button type="button" class="btn-add-extra" id="btn-add-extra">+ Agregar objeto extra a la caja</button>
       <div class="inline-alert" id="box-fit-alert"></div>
       <div class="extras-chips" id="extras-chips"></div>
 
@@ -788,16 +750,16 @@
       <div class="row-2">
         <div>
           <label style="font-size:0.68rem">Costo caja + cinta + relleno ($)</label>
-          <input type="number" id="base-cost-input" value="4200" min="0" step="100" oninput="updateMaterialsGuide()">
+          <input type="number" id="base-cost-input" value="4200" min="0" step="100">
         </div>
         <div>
           <label style="font-size:0.68rem">Multiplicador precio venta (ej: 2.2)</label>
-          <input type="number" id="markup-input" value="2.2" min="1" max="10" step="0.1" oninput="updateMaterialsGuide()">
+          <input type="number" id="markup-input" value="2.2" min="1" max="10" step="0.1">
         </div>
       </div>
 
-      <button type="button" class="btn-ai" onclick="sendBoxToFlyer()">✨ Pasar esta caja al Flyer y Presupuesto WhatsApp</button>
-      <button type="button" class="btn-gold" onclick="savePng('box-preview', 'boceto-caja-magicalboxes.png')">Descargar boceto de caja (PNG)</button>
+      <button type="button" class="btn-ai" id="btn-send-box-flyer">✨ Pasar esta caja al Flyer y Presupuesto WhatsApp</button>
+      <button type="button" class="btn-gold" id="btn-dl-box-preview">Descargar boceto de caja (PNG)</button>
     </div>
 
     <div class="preview-col">
@@ -813,20 +775,20 @@
         <h4>📱 Generar imagen con el prompt de la IA (Acceso Free · 5 intentos)</h4>
         <p>Cada imagen se genera usando el prompt armado por la IA según tu caja. Podés descargarla, usarla para WhatsApp o volver a generarla:</p>
         <div class="meta-prompt-text" id="meta-box-prompt"></div>
-        <button type="button" class="btn-meta" onclick="generateImageWithPrompt('box', this)">✨ Generar imagen con este prompt IA (usa 1 intento)</button>
+        <button type="button" class="btn-meta" id="btn-gen-box-ai">✨ Generar imagen con este prompt IA (usa 1 intento)</button>
 
         <div class="ai-render-stage">
           <div class="ai-render-frame" id="box-ai-frame">
             <span style="color:var(--muted); font-size:0.8rem;">Todavía no generaste una imagen con el prompt IA en esta sesión. Tocá "Generar imagen con este prompt IA".</span>
           </div>
           <div class="ai-action-row">
-            <button type="button" class="btn-act-dl" onclick="downloadGeneratedAI('box')">⬇ Descargar</button>
-            <button type="button" class="btn-act-wa" onclick="useGeneratedForWhatsApp('box')">📲 Usar para WhatsApp</button>
-            <button type="button" class="btn-act-regen" onclick="generateImageWithPrompt('box', this)">🔄 Volver a generar</button>
+            <button type="button" class="btn-act-dl" id="btn-dl-box-ai">⬇ Descargar</button>
+            <button type="button" class="btn-act-wa" id="btn-wa-box-ai">📲 Usar para WhatsApp</button>
+            <button type="button" class="btn-act-regen" id="btn-regen-box-ai">🔄 Volver a generar</button>
           </div>
         </div>
 
-        <button type="button" class="btn-ghost" onclick="openMetaAI('box', this)">Abrir WhatsApp con el prompt IA copiado</button>
+        <button type="button" class="btn-ghost" id="btn-open-wa-box-prompt">Abrir WhatsApp con el prompt IA copiado</button>
       </div>
 
       <div class="guide-card">
@@ -843,7 +805,7 @@
         <div class="batch-box">
           <label style="margin-bottom:6px">Calculadora de compras para producción (lote):</label>
           <div class="batch-row">
-            <input type="number" id="batch-qty" value="5" min="1" max="200" oninput="updateMaterialsGuide()">
+            <input type="number" id="batch-qty" value="5" min="1" max="200">
             <span style="font-size:0.8rem; color:var(--muted)">cajas iguales a armar</span>
           </div>
           <div id="batch-summary" style="font-size:0.8rem; color:var(--gold-soft); line-height:1.45;"></div>
@@ -859,55 +821,55 @@
   <div id="p-card" class="mb-grid">
     <div>
       <label>Ocasión o estilo de dedicatoria (IA)</label>
-      <select id="ai-card-occasion" onchange="updateMetaCardPrompt()">
+      <select id="ai-card-occasion">
         <option value="romantico">Romántico / Aniversario</option>
         <option value="cumple">Cumpleaños especial</option>
         <option value="mama">Día de la Madre / Mujer</option>
         <option value="spa">Spa, Relax &amp; Autocuidado</option>
         <option value="gracias">Agradecimiento / Regalo</option>
       </select>
-      <button type="button" class="btn-ai" onclick="suggestCardAI()">✨ Sugerir mensaje con IA (editable)</button>
+      <button type="button" class="btn-ai" id="btn-suggest-card-ai">✨ Sugerir mensaje con IA (editable)</button>
 
       <label>Para</label>
-      <input type="text" id="in-para" value="Mi amor" oninput="syncCard()">
+      <input type="text" id="in-para" value="Mi amor">
       <label>Mensaje (editable)</label>
-      <textarea id="in-msg" rows="3" oninput="syncCard()">Cada detalle de esta caja fue pensado para vos. Que te saque una sonrisa hoy.</textarea>
+      <textarea id="in-msg" rows="3">Cada detalle de esta caja fue pensado para vos. Que te saque una sonrisa hoy.</textarea>
       <label>De parte de</label>
-      <input type="text" id="in-de" value="Con cariño, Sofi" oninput="syncCard()">
+      <input type="text" id="in-de" value="Con cariño, Sofi">
 
       <label>Color o tema de tarjeta</label>
-      <div class="swatches">
-        <button type="button" class="swatch selected" style="background:#2a1346" onclick="themeCard('#2a1346','#f7e7b4','#d4af37', this)"></button>
-        <button type="button" class="swatch" style="background:#faf3e8" onclick="themeCard('#faf3e8','#382516','#c59b27', this)"></button>
-        <button type="button" class="swatch" style="background:#5a152d" onclick="themeCard('#5a152d','#ffe7ef','#e6b89c', this)"></button>
-        <button type="button" class="swatch" style="background:#15293e" onclick="themeCard('#15293e','#eaf2f8','#d4af37', this)"></button>
-        <button type="button" class="swatch" style="background:#1c1c1c" onclick="themeCard('#1c1c1c','#ffffff','#d4af37', this)"></button>
+      <div class="swatches" id="card-theme-swatches">
+        <button type="button" class="swatch selected" style="background:#2a1346" data-card-bg="#2a1346" data-card-fg="#f7e7b4" data-card-border="#d4af37"></button>
+        <button type="button" class="swatch" style="background:#faf3e8" data-card-bg="#faf3e8" data-card-fg="#382516" data-card-border="#c59b27"></button>
+        <button type="button" class="swatch" style="background:#5a152d" data-card-bg="#5a152d" data-card-fg="#ffe7ef" data-card-border="#e6b89c"></button>
+        <button type="button" class="swatch" style="background:#15293e" data-card-bg="#15293e" data-card-fg="#eaf2f8" data-card-border="#d4af37"></button>
+        <button type="button" class="swatch" style="background:#1c1c1c" data-card-bg="#1c1c1c" data-card-fg="#ffffff" data-card-border="#d4af37"></button>
       </div>
 
       <label>Subir fondo de tarjeta creado con Meta AI (opcional)</label>
-      <input type="file" accept="image/*" onchange="loadCardBgPhoto(event)">
+      <input type="file" id="card-bg-file" accept="image/*">
 
-      <button type="button" class="btn-gold" onclick="savePng('card-preview', 'tarjeta-magicalboxes.png')">Descargar tarjeta (PNG)</button>
+      <button type="button" class="btn-gold" id="btn-dl-card-preview">Descargar tarjeta (PNG)</button>
 
       <!-- META AI PARA TARJETAS (5 INTENTOS FREE) + DESCARGAR / USAR PARA WHATSAPP / VOLVER A GENERAR -->
       <div class="meta-ai-box">
         <h4>📱 Generar imagen de tarjeta con el prompt IA (5 intentos)</h4>
         <p>Generá el diseño usando el prompt de la IA para esta tarjeta, descargalo, usalo para WhatsApp o volvé a generarlo:</p>
         <div class="meta-prompt-text" id="meta-card-prompt"></div>
-        <button type="button" class="btn-meta" onclick="generateImageWithPrompt('card', this)">✨ Generar imagen de tarjeta con prompt IA (usa 1 intento)</button>
+        <button type="button" class="btn-meta" id="btn-gen-card-ai">✨ Generar imagen de tarjeta con prompt IA (usa 1 intento)</button>
 
         <div class="ai-render-stage">
           <div class="ai-render-frame" id="card-ai-frame">
             <span style="color:var(--muted); font-size:0.8rem;">Todavía no generaste una imagen de tarjeta con el prompt IA. Tocá "Generar imagen de tarjeta con prompt IA".</span>
           </div>
           <div class="ai-action-row">
-            <button type="button" class="btn-act-dl" onclick="downloadGeneratedAI('card')">⬇ Descargar</button>
-            <button type="button" class="btn-act-wa" onclick="useGeneratedForWhatsApp('card')">📲 Usar para WhatsApp</button>
-            <button type="button" class="btn-act-regen" onclick="generateImageWithPrompt('card', this)">🔄 Volver a generar</button>
+            <button type="button" class="btn-act-dl" id="btn-dl-card-ai">⬇ Descargar</button>
+            <button type="button" class="btn-act-wa" id="btn-wa-card-ai">📲 Usar para WhatsApp</button>
+            <button type="button" class="btn-act-regen" id="btn-regen-card-ai">🔄 Volver a generar</button>
           </div>
         </div>
 
-        <button type="button" class="btn-ghost" onclick="openMetaAI('card', this)">Abrir WhatsApp con el prompt IA copiado</button>
+        <button type="button" class="btn-ghost" id="btn-open-wa-card-prompt">Abrir WhatsApp con el prompt IA copiado</button>
       </div>
     </div>
 
@@ -936,21 +898,21 @@
   <div id="p-tags" class="mb-grid">
     <div>
       <label>Nombre de tu marca (para el tag y la faja)</label>
-      <input type="text" id="tag-brand" value="Cajitas de Sol" oninput="syncTags()">
+      <input type="text" id="tag-brand" value="Cajitas de Sol">
       <label>Frase corta del tag colgante</label>
-      <input type="text" id="tag-phrase" value="Hecho a mano con amor" oninput="syncTags()">
+      <input type="text" id="tag-phrase" value="Hecho a mano con amor">
       <label>Instagram o WhatsApp al pie del tag</label>
-      <input type="text" id="tag-contact" value="@cajitasdesol · 11 1234-5678" oninput="syncTags()">
+      <input type="text" id="tag-contact" value="@cajitasdesol · 11 1234-5678">
       <label>Título de la faja envolvente</label>
-      <input type="text" id="band-title" value="Un detalle pensado para vos" oninput="syncTags()">
+      <input type="text" id="band-title" value="Un detalle pensado para vos">
       <label>Color de faja envolvente</label>
-      <div class="swatches">
-        <button type="button" class="swatch selected" style="background:#2a1346" onclick="themeBand('#2a1346','#f7e7b4', this)"></button>
-        <button type="button" class="swatch" style="background:#5a152d" onclick="themeBand('#5a152d','#ffe7ef', this)"></button>
-        <button type="button" class="swatch" style="background:#1c1c1c" onclick="themeBand('#1c1c1c','#f3e5ab', this)"></button>
-        <button type="button" class="swatch" style="background:#faf3e8" onclick="themeBand('#faf3e8','#2b1d14', this)"></button>
+      <div class="swatches" id="band-theme-swatches">
+        <button type="button" class="swatch selected" style="background:#2a1346" data-band-bg="#2a1346" data-band-fg="#f7e7b4"></button>
+        <button type="button" class="swatch" style="background:#5a152d" data-band-bg="#5a152d" data-band-fg="#ffe7ef"></button>
+        <button type="button" class="swatch" style="background:#1c1c1c" data-band-bg="#1c1c1c" data-band-fg="#f3e5ab"></button>
+        <button type="button" class="swatch" style="background:#faf3e8" data-band-bg="#faf3e8" data-band-fg="#2b1d14"></button>
       </div>
-      <button type="button" class="btn-gold" onclick="savePng('print-sheet', 'plancha-tags-faja-magicalboxes.png')">Descargar plancha de tags + faja (PNG listo para imprimir)</button>
+      <button type="button" class="btn-gold" id="btn-dl-tags-sheet">Descargar plancha de tags + faja (PNG listo para imprimir)</button>
       <a class="btn-canva" href="https://www.canva.com/create/labels/" target="_blank" rel="noopener noreferrer">
         🎨 Editar etiquetas en Canva · Personalizá tus diseños a tu gusto
         <small>Armá tu propia plancha A4 en Canva Free</small>
@@ -986,16 +948,16 @@
   <!-- BLOQUE 4: FLYER, PRESUPUESTO Y CATÁLOGO WHATSAPP -->
   <div id="p-flyer" class="mb-grid">
     <div>
-      <button type="button" class="btn-ai" onclick="generateFlyerFromBox()">✨ Generar flyer y precio automático desde mi caja</button>
+      <button type="button" class="btn-ai" id="btn-gen-flyer-auto">✨ Generar flyer y precio automático desde mi caja</button>
 
       <label>Nombre de tu emprendimiento</label>
-      <input type="text" id="f-negocio" value="Cajitas de Sol" oninput="syncFlyer()">
+      <input type="text" id="f-negocio" value="Cajitas de Sol">
 
       <label>Tu WhatsApp</label>
-      <input type="text" id="f-tel" value="+54 9 11 1234-5678" oninput="syncFlyer()">
+      <input type="text" id="f-tel" value="+54 9 11 1234-5678">
 
       <label>Nombre de la caja (lista desplegable)</label>
-      <select id="f-caja-select" onchange="handleBoxNameSelect()">
+      <select id="f-caja-select">
         <option value="Box Encanto Dulce">Box Encanto Dulce</option>
         <option value="Box Spa & Relax Total">Box Spa &amp; Relax Total</option>
         <option value="Box Brindis & Celebración">Box Brindis &amp; Celebración</option>
@@ -1004,23 +966,23 @@
         <option value="Box Regalo Especial">Box Regalo Especial</option>
         <option value="__custom__">✏️ Escribir nombre personalizado...</option>
       </select>
-      <input type="text" id="f-caja" value="Box Encanto Dulce" oninput="syncFlyer()" placeholder="Nombre de la caja en el flyer">
+      <input type="text" id="f-caja" value="Box Encanto Dulce" placeholder="Nombre de la caja en el flyer">
 
       <label>Precio de venta ($)</label>
-      <input type="text" id="f-precio" value="$24.500" oninput="syncFlyer()">
+      <input type="text" id="f-precio" value="$24.500">
 
       <label>Descripción / ítems y extras incluidos</label>
-      <textarea id="f-detalle" rows="3" oninput="syncFlyer()">Caja mediana en tono Crema Marfil con Moño Violeta. Incluye osito de peluche suave, arreglo de rosas y bombones artesanales.</textarea>
+      <textarea id="f-detalle" rows="3">Caja mediana en tono Crema Marfil con Moño Violeta. Incluye osito de peluche suave, arreglo de rosas y bombones artesanales.</textarea>
 
       <label>Subir foto generada con Meta AI o foto real de tu caja</label>
-      <input type="file" accept="image/*" onchange="loadPhoto(event)">
+      <input type="file" id="flyer-photo-file" accept="image/*">
 
-      <button type="button" class="btn-meta" onclick="openMetaAI('box', this)">📱 Copiar prompt y abrir WhatsApp (Meta AI) para foto real</button>
-      <button type="button" class="btn-gold" onclick="savePng('flyer-preview', 'flyer-whatsapp-magicalboxes.png')">Descargar flyer PNG</button>
-      <button type="button" class="btn-ai" onclick="addCurrentToCatalog()">➕ Sumar esta caja al Catálogo de WhatsApp</button>
-      <button type="button" class="btn-wa" onclick="sendQuoteWhatsApp()">💬 Enviar presupuesto por WhatsApp</button>
-      <button type="button" class="btn-wa" onclick="sendCatalogWhatsApp()">📋 Enviar catálogo completo por WhatsApp</button>
-      <button type="button" class="btn-ghost" onclick="syncBoxThumbnailToFlyer()">Usar vista previa de mi caja armada como foto</button>
+      <button type="button" class="btn-meta" id="btn-wa-flyer-prompt">📱 Copiar prompt y abrir WhatsApp (Meta AI) para foto real</button>
+      <button type="button" class="btn-gold" id="btn-dl-flyer-png">Descargar flyer PNG</button>
+      <button type="button" class="btn-ai" id="btn-add-catalog">➕ Sumar esta caja al Catálogo de WhatsApp</button>
+      <button type="button" class="btn-wa" id="btn-send-quote">💬 Enviar presupuesto por WhatsApp</button>
+      <button type="button" class="btn-wa" id="btn-send-catalog">📋 Enviar catálogo completo por WhatsApp</button>
+      <button type="button" class="btn-ghost" id="btn-sync-box-thumb">Usar vista previa de mi caja armada como foto</button>
     </div>
 
     <div class="preview-col">
@@ -1045,7 +1007,7 @@
     <div class="ml-showcase" data-ml-showcase></div>
   </div>
 
-  <!-- BLOQUE 5: AGENDA DE SEÑAS Y ENTREGAS -->
+  <!-- BLOQUE 5: AGENDA DE SENAS Y ENTREGAS -->
   <div id="p-orders" class="mb-grid">
     <div>
       <label>Nombre de tu clienta / comprador</label>
@@ -1064,7 +1026,7 @@
       </div>
       <label>Fecha de entrega</label>
       <input type="date" id="ord-date">
-      <button type="button" class="btn-gold" onclick="addOrder()">+ Registrar pedido y seña</button>
+      <button type="button" class="btn-gold" id="btn-add-order">+ Registrar pedido y seña</button>
     </div>
 
     <div style="width:100%">
@@ -1078,365 +1040,24 @@
 </div>
 
 <script>
-  // ACCESO FREE DE PRUEBA: 5 INTENTOS
+(function() {
   var MAX_FREE_ATTEMPTS = 5;
   var freeAttemptsLeft = MAX_FREE_ATTEMPTS;
   var aiGeneratedDataUrls = { box: null, card: null };
   var aiVariationSeed = 1;
 
-  try {
-    var savedAtt = localStorage.getItem('mb_free_attempts_left');
-    if (savedAtt !== null) {
-      freeAttemptsLeft = Math.max(0, Math.min(MAX_FREE_ATTEMPTS, Number(savedAtt)));
-    }
-  } catch (e) {}
-
-  function updateFreeAttemptsUI() {
-    var counter = document.getElementById('attempts-counter');
-    var msg = document.getElementById('free-status-msg');
-    if (counter) {
-      counter.textContent = 'Intentos gratis restantes: ' + freeAttemptsLeft + ' / ' + MAX_FREE_ATTEMPTS;
-      if (freeAttemptsLeft <= 0) counter.classList.add('empty');
-      else counter.classList.remove('empty');
-    }
-    if (msg) {
-      if (freeAttemptsLeft > 0) {
-        msg.textContent = 'Tenés ' + freeAttemptsLeft + ' intento(s) gratis para generar imágenes con el prompt de la IA, descargarlas, usarlas para WhatsApp o volver a generarlas.';
-      } else {
-        msg.textContent = 'Agotaste tus 5 intentos gratis de prueba. Podés reiniciar los intentos para seguir probando o desbloquear el acceso completo.';
-      }
-    }
-  }
-
-  function resetFreeAttempts() {
-    freeAttemptsLeft = MAX_FREE_ATTEMPTS;
-    try { localStorage.setItem('mb_free_attempts_left', String(freeAttemptsLeft)); } catch (e) {}
-    updateFreeAttemptsUI();
-  }
-
-  function consumeFreeAttempt() {
-    if (freeAttemptsLeft <= 0) {
-      alert('Se agotaron tus 5 intentos gratis de prueba. Tocá "Reiniciar 5 intentos" para seguir probando o "Comprar acceso completo".');
-      return false;
-    }
-    freeAttemptsLeft -= 1;
-    try { localStorage.setItem('mb_free_attempts_left', String(freeAttemptsLeft)); } catch (e) {}
-    updateFreeAttemptsUI();
-    return true;
-  }
-
-  // GENERAR IMAGEN EN CANVAS USANDO EL PROMPT DE LA IA
-  function generateImageWithPrompt(type, btn) {
-    if (!consumeFreeAttempt()) return;
-
-    var promptText = type === 'card'
-      ? document.getElementById('meta-card-prompt').textContent
-      : document.getElementById('meta-box-prompt').textContent;
-
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(promptText).catch(function() {});
-    }
-
-    aiVariationSeed += 1;
-    var canvas = document.createElement('canvas');
-    canvas.width = 640;
-    canvas.height = 420;
-    var ctx = canvas.getContext('2d');
-
-    if (type === 'card') {
-      var bgStyle = document.getElementById('card-preview').style.background || '#2a1346';
-      var grad = ctx.createLinearGradient(0, 0, 640, 420);
-      grad.addColorStop(0, '#2a1346');
-      grad.addColorStop(1, '#120b1e');
-      ctx.fillStyle = bgStyle.indexOf('#') === 0 ? bgStyle : grad;
-      ctx.fillRect(0, 0, 640, 420);
-
-      ctx.strokeStyle = '#d4af37';
-      ctx.lineWidth = 6;
-      ctx.strokeRect(24, 24, 592, 372);
-
-      // Detalles florales / destellos según variación del prompt
-      for (var i = 0; i < 14; i++) {
-        var angle = (i / 14) * Math.PI * 2 + aiVariationSeed * 0.35;
-        var rx = 320 + Math.cos(angle) * (170 + (i % 3) * 28);
-        var ry = 210 + Math.sin(angle) * (105 + (i % 2) * 25);
-        ctx.fillStyle = i % 2 === 0 ? 'rgba(212,175,55,0.28)' : 'rgba(255,230,240,0.22)';
-        ctx.beginPath();
-        ctx.arc(rx, ry, 8 + (aiVariationSeed + i) % 9, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      var para = document.getElementById('in-para').value || 'Para vos';
-      var msg = document.getElementById('in-msg').value || '';
-      var de = document.getElementById('in-de').value || '';
-
-      ctx.fillStyle = '#f2df9b';
-      ctx.font = 'bold 16px sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText('MAGICALBOXES™ · DISEÑO IA #' + aiVariationSeed, 320, 74);
-
-      ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 34px Georgia, serif';
-      ctx.fillText(para, 320, 145);
-
-      ctx.fillStyle = '#f7e7b4';
-      ctx.font = 'italic 20px Georgia, serif';
-      wrapCanvasText(ctx, msg, 320, 205, 500, 28);
-
-      ctx.fillStyle = '#d4af37';
-      ctx.font = 'bold 18px sans-serif';
-      ctx.fillText(de, 320, 345);
-    } else {
-      var spec = SIZE_SPECS[currentSize];
-      var boxBg = document.getElementById('box-preview').style.background || '#f4ece1';
-      var boxBorder = document.getElementById('box-preview').style.borderColor || '#d6c0a1';
-
-      ctx.fillStyle = '#170d26';
-      ctx.fillRect(0, 0, 640, 420);
-
-      // Caja abierta renderizada según prompt IA
-      ctx.fillStyle = boxBg.indexOf('rgb') === 0 || boxBg.indexOf('#') === 0 ? boxBg : '#f4ece1';
-      ctx.strokeStyle = boxBorder.indexOf('rgb') === 0 || boxBorder.indexOf('#') === 0 ? boxBorder : '#d6c0a1';
-      ctx.lineWidth = 14;
-      roundRect(ctx, 110, 52, 420, 290, 20);
-      ctx.fill();
-      ctx.stroke();
-
-      // Moño decorativo según selección
-      ctx.fillStyle = '#d4af37';
-      ctx.font = 'bold 15px sans-serif';
-      ctx.textAlign = 'right';
-      ctx.fillText(currentRibbon + ' · ' + spec.name + ' (IA #' + aiVariationSeed + ')', 515, 38);
-
-      // Ítems dentro de la caja
-      var allLabels = activeItems.map(function(k) { return ITEMS_DATA[k].emoji + ' ' + ITEMS_DATA[k].label; })
-        .concat(extraItems.map(function(e) { return '✨ ' + e.name; }));
-      if (allLabels.length === 0) allLabels = ['🎁 Detalle sorpresa'];
-
-      var cols = Math.min(3, Math.max(2, allLabels.length));
-      var cellW = 120;
-      var cellH = 88;
-      var startX = 320 - (cols * (cellW + 14)) / 2 + 7;
-      var startY = 92;
-
-      allLabels.forEach(function(lbl, idx) {
-        var col = idx % cols;
-        var row = Math.floor(idx / cols);
-        var cx = startX + col * (cellW + 14);
-        var cy = startY + row * (cellH + 14) + ((aiVariationSeed + idx) % 3) * 2;
-
-        ctx.fillStyle = 'rgba(255,255,255,0.92)';
-        roundRect(ctx, cx, cy, cellW, cellH, 12);
-        ctx.fill();
-
-        var parts = lbl.split(' ');
-        var ico = parts.shift();
-        var txt = parts.join(' ');
-
-        ctx.fillStyle = '#1d1230';
-        ctx.font = '32px sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText(ico, cx + cellW / 2, cy + 42);
-
-        ctx.font = 'bold 14px sans-serif';
-        ctx.fillText(txt, cx + cellW / 2, cy + 70);
-      });
-
-      ctx.fillStyle = '#b9add0';
-      ctx.font = '12px monospace';
-      ctx.textAlign = 'center';
-      ctx.fillText('Generada con prompt IA · Intento #' + aiVariationSeed, 320, 386);
-    }
-
-    var dataUrl = canvas.toDataURL('image/png');
-    aiGeneratedDataUrls[type] = dataUrl;
-
-    var frameId = type === 'card' ? 'card-ai-frame' : 'box-ai-frame';
-    var frameEl = document.getElementById(frameId);
-    if (frameEl) {
-      frameEl.innerHTML = '<img src="' + dataUrl + '" alt="Imagen generada con prompt IA">' +
-        '<div class="ai-render-meta">Imagen lista (variación #' + aiVariationSeed + ') · Prompt copiado</div>';
-    }
-  }
-
-  function roundRect(ctx, x, y, w, h, r) {
-    ctx.beginPath();
-    ctx.moveTo(x + r, y);
-    ctx.arcTo(x + w, y, x + w, y + h, r);
-    ctx.arcTo(x + w, y + h, x, y + h, r);
-    ctx.arcTo(x, y + h, x, y, r);
-    ctx.arcTo(x, y, x + w, y, r);
-    ctx.closePath();
-  }
-
-  function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
-    var words = (text || '').split(' ');
-    var line = '';
-    var curY = y;
-    for (var n = 0; n < words.length; n++) {
-      var testLine = line + words[n] + ' ';
-      if (ctx.measureText(testLine).width > maxWidth && n > 0) {
-        ctx.fillText(line.trim(), x, curY);
-        line = words[n] + ' ';
-        curY += lineHeight;
-      } else {
-        line = testLine;
-      }
-    }
-    ctx.fillText(line.trim(), x, curY);
-  }
-
-  function downloadGeneratedAI(type) {
-    var url = aiGeneratedDataUrls[type];
-    if (!url) {
-      alert('Primero tocá "Generar imagen con este prompt IA" para crear la imagen.');
-      return;
-    }
-    var a = document.createElement('a');
-    a.download = type === 'card' ? 'tarjeta-ia-magicalboxes.png' : 'caja-ia-magicalboxes.png';
-    a.href = url;
-    a.click();
-  }
-
-  function useGeneratedForWhatsApp(type) {
-    var url = aiGeneratedDataUrls[type];
-    var promptText = type === 'card'
-      ? document.getElementById('meta-card-prompt').textContent
-      : document.getElementById('meta-box-prompt').textContent;
-
-    if (!url) {
-      alert('Primero generá la imagen con el prompt IA para poder usarla en WhatsApp.');
-      return;
-    }
-
-    if (type === 'box') {
-      customUploadedPhoto = true;
-      var flyerPhoto = document.getElementById('o-photo');
-      if (flyerPhoto) flyerPhoto.innerHTML = '<img src="' + url + '" alt="Imagen IA para WhatsApp">';
-      var tabs = document.querySelectorAll('.mb-tab');
-      if (tabs[3]) showTab('p-flyer', tabs[3]);
-    } else {
-      var cardEl = document.getElementById('card-preview');
-      if (cardEl) {
-        cardEl.classList.add('has-ai-bg');
-        cardEl.style.backgroundImage = "url('" + url + "')";
-        cardEl.style.color = '#ffffff';
-      }
-    }
-
-    var msgWA = 'Mirá esta imagen generada con mi prompt IA de MagicalBoxes™:
-' + promptText;
-    window.open('https://api.whatsapp.com/send?text=' + encodeURIComponent(msgWA), '_blank');
-  }
-
-  // ENLACES DE AFILIADO MERCADO LIBRE ARGENTINA
   var ML_MANUALIDADES_PELUCHES_URL = 'https://myaccount.mercadolibre.com.ar/bookmarks/wishlist/hub/detail/89f3e55e-2480-45a9-8258-2540e2e097e9#hub';
   var ML_STORE_LISTS_URL = 'https://www.mercadolibre.com.ar/social/andyzal/lists';
 
-  // PRODUCTOS DE LA VIDRIERA / CARRUSEL CON PREVIEW VISUAL
   var ML_SHOWCASE_ITEMS = [
-    {
-      badge: 'Peluches',
-      title: 'Ositos de Peluche Suaves',
-      desc: 'Ideales para cajas sorpresa chicas y medianas.',
-      img: 'assets/osito.png',
-      emoji: '🧸',
-      url: ML_MANUALIDADES_PELUCHES_URL
-    },
-    {
-      badge: 'Manualidades',
-      title: 'Cajas Rígidas y Kraft',
-      desc: 'Bases con tapa para armar boxes prolijos.',
-      emoji: '🎁',
-      url: ML_MANUALIDADES_PELUCHES_URL
-    },
-    {
-      badge: 'Cintas & Moños',
-      title: 'Cintas Satinadas y Moños',
-      desc: 'Terminación boutique en varios colores.',
-      emoji: '🎀',
-      url: ML_MANUALIDADES_PELUCHES_URL
-    },
-    {
-      badge: 'Relleno & Papel',
-      title: 'Viruta de Papel y Seda',
-      desc: 'Relleno protector para que no se mueva nada.',
-      emoji: '✨',
-      url: ML_MANUALIDADES_PELUCHES_URL
-    },
-    {
-      badge: 'Floral',
-      title: 'Rosas y Flores Decorativas',
-      desc: 'Detalles florales para cajas románticas.',
-      img: 'assets/rosas.png',
-      emoji: '🌹',
-      url: ML_MANUALIDADES_PELUCHES_URL
-    },
-    {
-      badge: 'Spa & Velas',
-      title: 'Sales de Baño y Frascos',
-      desc: 'Insumos para boxes de relax y autocuidado.',
-      img: 'assets/sales.png',
-      emoji: '🛁',
-      url: ML_MANUALIDADES_PELUCHES_URL
-    },
-    {
-      badge: 'Tarjetería',
-      title: 'Papeles, Tags e Hilo',
-      desc: 'Etiquetas colgantes y tarjetas dedicatorias.',
-      img: 'assets/tarjeta.png',
-      emoji: '💌',
-      url: ML_MANUALIDADES_PELUCHES_URL
-    }
+    { badge: 'Peluches', title: 'Ositos de Peluche Suaves', desc: 'Ideales para cajas sorpresa chicas y medianas.', img: 'assets/osito.png', emoji: '🧸', url: ML_MANUALIDADES_PELUCHES_URL },
+    { badge: 'Manualidades', title: 'Cajas Rígidas y Kraft', desc: 'Bases con tapa para armar boxes prolijos.', emoji: '🎁', url: ML_MANUALIDADES_PELUCHES_URL },
+    { badge: 'Cintas & Moños', title: 'Cintas Satinadas y Moños', desc: 'Terminación boutique en varios colores.', emoji: '🎀', url: ML_MANUALIDADES_PELUCHES_URL },
+    { badge: 'Relleno & Papel', title: 'Viruta de Papel y Seda', desc: 'Relleno protector para que no se mueva nada.', emoji: '✨', url: ML_MANUALIDADES_PELUCHES_URL },
+    { badge: 'Floral', title: 'Rosas y Flores Decorativas', desc: 'Detalles florales para cajas románticas.', img: 'assets/rosas.png', emoji: '🌹', url: ML_MANUALIDADES_PELUCHES_URL },
+    { badge: 'Spa & Velas', title: 'Sales de Baño y Frascos', desc: 'Insumos para boxes de relax y autocuidado.', img: 'assets/sales.png', emoji: '🛁', url: ML_MANUALIDADES_PELUCHES_URL },
+    { badge: 'Tarjetería', title: 'Papeles, Tags e Hilo', desc: 'Etiquetas colgantes y tarjetas dedicatorias.', img: 'assets/tarjeta.png', emoji: '💌', url: ML_MANUALIDADES_PELUCHES_URL }
   ];
-
-  function renderMLShowcases() {
-    var containers = document.querySelectorAll('[data-ml-showcase]');
-    containers.forEach(function(box, idx) {
-      var trackId = 'ml-track-' + idx;
-      var cardsHtml = ML_SHOWCASE_ITEMS.map(function(item) {
-        var mediaHtml = item.img
-          ? '<img src="' + item.img + '" alt="' + item.title + '" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\';"><span class="ml-card-emoji" style="display:none">' + item.emoji + '</span>'
-          : '<span class="ml-card-emoji">' + item.emoji + '</span>';
-
-        return '<a class="ml-card" href="' + item.url + '" target="_blank" rel="noopener noreferrer">' +
-          '<div class="ml-card-thumb"><span class="ml-card-badge">' + item.badge + '</span>' + mediaHtml + '</div>' +
-          '<div class="ml-card-body">' +
-            '<div><div class="ml-card-title">' + item.title + '</div><div class="ml-card-desc">' + item.desc + '</div></div>' +
-            '<span class="ml-card-cta">Ver en Mercado Libre →</span>' +
-          '</div>' +
-        '</a>';
-      }).join('');
-
-      box.innerHTML =
-        '<div class="ml-showcase-head">' +
-          '<div>' +
-            '<div class="ml-ar-tag">🇦🇷 Si estás en Argentina podés conseguir todos los materiales acá</div>' +
-            '<h4 class="ml-showcase-title">Vidriera de Manualidades, Peluches e Insumos Recomendados</h4>' +
-            '<p class="ml-showcase-sub">Explorá los productos seleccionados para armar tus cajas sin perder tiempo buscando proveedores.</p>' +
-          '</div>' +
-          '<div class="ml-head-actions">' +
-            '<a class="btn-ml" href="' + ML_MANUALIDADES_PELUCHES_URL + '" target="_blank" rel="noopener noreferrer">🇦🇷 Lista Manualidades y Peluches →</a>' +
-            '<a class="btn-ml-sec" href="' + ML_STORE_LISTS_URL + '" target="_blank" rel="noopener noreferrer">Ver todas las listas ML</a>' +
-          '</div>' +
-        '</div>' +
-        '<div class="ml-carousel-wrap">' +
-          '<button type="button" class="car-nav-btn" onclick="scrollMLCarousel(\'' + trackId + '\', -220)" aria-label="Anterior">‹</button>' +
-          '<div class="ml-carousel-track" id="' + trackId + '">' + cardsHtml + '</div>' +
-          '<button type="button" class="car-nav-btn" onclick="scrollMLCarousel(\'' + trackId + '\', 220)" aria-label="Siguiente">›</button>' +
-        '</div>';
-    });
-  }
-
-  function scrollMLCarousel(trackId, delta) {
-    var track = document.getElementById(trackId);
-    if (track) track.scrollBy({ left: delta, behavior: 'smooth' });
-  }
-
-  function toggleHelp(show) {
-    var modal = document.getElementById('help-modal');
-    if (modal) modal.style.display = show ? 'flex' : 'none';
-  }
 
   var ITEMS_DATA = {
     osito: { label: 'Osito', desc: 'osito de peluche suave', img: 'assets/osito.png', emoji: '🧸', cost: 4500 },
@@ -1489,9 +1110,304 @@
   var lastPricing = { cost: 0, profit: 0, sale: 0 };
 
   try {
+    var savedAtt = localStorage.getItem('mb_free_attempts_left');
+    if (savedAtt !== null) freeAttemptsLeft = Math.max(0, Math.min(MAX_FREE_ATTEMPTS, Number(savedAtt)));
     waCatalog = JSON.parse(localStorage.getItem('mb_wa_catalog') || '[]');
     ordersList = JSON.parse(localStorage.getItem('mb_orders_list') || '[]');
   } catch (e) {}
+
+  function updateFreeAttemptsUI() {
+    var counter = document.getElementById('attempts-counter');
+    var msg = document.getElementById('free-status-msg');
+    if (counter) {
+      counter.textContent = 'Intentos gratis restantes: ' + freeAttemptsLeft + ' / ' + MAX_FREE_ATTEMPTS;
+      if (freeAttemptsLeft <= 0) counter.classList.add('empty');
+      else counter.classList.remove('empty');
+    }
+    if (msg) {
+      msg.textContent = freeAttemptsLeft > 0
+        ? 'Tenés ' + freeAttemptsLeft + ' intento(s) gratis para generar imágenes con el prompt de la IA, descargarlas, usarlas para WhatsApp o volver a generarlas.'
+        : 'Agotaste tus 5 intentos gratis de prueba. Tocá "Reiniciar 5 intentos" para seguir probando.';
+    }
+  }
+
+  function resetFreeAttempts() {
+    freeAttemptsLeft = MAX_FREE_ATTEMPTS;
+    try { localStorage.setItem('mb_free_attempts_left', String(freeAttemptsLeft)); } catch (e) {}
+    updateFreeAttemptsUI();
+  }
+
+  function consumeFreeAttempt() {
+    if (freeAttemptsLeft <= 0) {
+      alert('Se agotaron tus 5 intentos gratis de prueba. Tocá "Reiniciar 5 intentos" para seguir probando.');
+      return false;
+    }
+    freeAttemptsLeft -= 1;
+    try { localStorage.setItem('mb_free_attempts_left', String(freeAttemptsLeft)); } catch (e) {}
+    updateFreeAttemptsUI();
+    return true;
+  }
+
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
+    var words = (text || '').split(' ');
+    var line = '';
+    var curY = y;
+    for (var n = 0; n < words.length; n++) {
+      var testLine = line + words[n] + ' ';
+      if (ctx.measureText(testLine).width > maxWidth && n > 0) {
+        ctx.fillText(line.trim(), x, curY);
+        line = words[n] + ' ';
+        curY += lineHeight;
+      } else {
+        line = testLine;
+      }
+    }
+    ctx.fillText(line.trim(), x, curY);
+  }
+
+  function generateImageWithPrompt(type) {
+    if (!consumeFreeAttempt()) return;
+
+    var promptText = type === 'card'
+      ? document.getElementById('meta-card-prompt').textContent
+      : document.getElementById('meta-box-prompt').textContent;
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(promptText).catch(function() {});
+    }
+
+    aiVariationSeed += 1;
+    var canvas = document.createElement('canvas');
+    canvas.width = 640;
+    canvas.height = 420;
+    var ctx = canvas.getContext('2d');
+
+    if (type === 'card') {
+      var bgStyle = document.getElementById('card-preview').style.background || '#2a1346';
+      var grad = ctx.createLinearGradient(0, 0, 640, 420);
+      grad.addColorStop(0, '#2a1346');
+      grad.addColorStop(1, '#120b1e');
+      ctx.fillStyle = bgStyle.indexOf('#') === 0 ? bgStyle : grad;
+      ctx.fillRect(0, 0, 640, 420);
+
+      ctx.strokeStyle = '#d4af37';
+      ctx.lineWidth = 6;
+      ctx.strokeRect(24, 24, 592, 372);
+
+      for (var i = 0; i < 14; i++) {
+        var angle = (i / 14) * Math.PI * 2 + aiVariationSeed * 0.35;
+        var rx = 320 + Math.cos(angle) * (170 + (i % 3) * 28);
+        var ry = 210 + Math.sin(angle) * (105 + (i % 2) * 25);
+        ctx.fillStyle = i % 2 === 0 ? 'rgba(212,175,55,0.28)' : 'rgba(255,230,240,0.22)';
+        ctx.beginPath();
+        ctx.arc(rx, ry, 8 + (aiVariationSeed + i) % 9, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      var para = document.getElementById('in-para').value || 'Para vos';
+      var msg = document.getElementById('in-msg').value || '';
+      var de = document.getElementById('in-de').value || '';
+
+      ctx.fillStyle = '#f2df9b';
+      ctx.font = 'bold 16px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('MAGICALBOXES™ · DISEÑO IA #' + aiVariationSeed, 320, 74);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 34px Georgia, serif';
+      ctx.fillText(para, 320, 145);
+
+      ctx.fillStyle = '#f7e7b4';
+      ctx.font = 'italic 20px Georgia, serif';
+      wrapCanvasText(ctx, msg, 320, 205, 500, 28);
+
+      ctx.fillStyle = '#d4af37';
+      ctx.font = 'bold 18px sans-serif';
+      ctx.fillText(de, 320, 345);
+    } else {
+      var spec = SIZE_SPECS[currentSize];
+      var boxBg = document.getElementById('box-preview').style.background || '#f4ece1';
+      var boxBorder = document.getElementById('box-preview').style.borderColor || '#d6c0a1';
+
+      ctx.fillStyle = '#170d26';
+      ctx.fillRect(0, 0, 640, 420);
+
+      ctx.fillStyle = boxBg.indexOf('rgb') === 0 || boxBg.indexOf('#') === 0 ? boxBg : '#f4ece1';
+      ctx.strokeStyle = boxBorder.indexOf('rgb') === 0 || boxBorder.indexOf('#') === 0 ? boxBorder : '#d6c0a1';
+      ctx.lineWidth = 14;
+      roundRect(ctx, 110, 52, 420, 290, 20);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = '#d4af37';
+      ctx.font = 'bold 15px sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText(currentRibbon + ' · ' + spec.name + ' (IA #' + aiVariationSeed + ')', 515, 38);
+
+      var allLabels = activeItems.map(function(k) { return ITEMS_DATA[k].emoji + ' ' + ITEMS_DATA[k].label; })
+        .concat(extraItems.map(function(e) { return '✨ ' + e.name; }));
+      if (allLabels.length === 0) allLabels = ['🎁 Detalle sorpresa'];
+
+      var cols = Math.min(3, Math.max(2, allLabels.length));
+      var cellW = 120;
+      var cellH = 88;
+      var startX = 320 - (cols * (cellW + 14)) / 2 + 7;
+      var startY = 92;
+
+      allLabels.forEach(function(lbl, idx) {
+        var col = idx % cols;
+        var row = Math.floor(idx / cols);
+        var cx = startX + col * (cellW + 14);
+        var cy = startY + row * (cellH + 14) + ((aiVariationSeed + idx) % 3) * 2;
+
+        ctx.fillStyle = 'rgba(255,255,255,0.92)';
+        roundRect(ctx, cx, cy, cellW, cellH, 12);
+        ctx.fill();
+
+        var parts = lbl.split(' ');
+        var ico = parts.shift();
+        var txt = parts.join(' ');
+
+        ctx.fillStyle = '#1d1230';
+        ctx.font = '32px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(ico, cx + cellW / 2, cy + 42);
+
+        ctx.font = 'bold 14px sans-serif';
+        ctx.fillText(txt, cx + cellW / 2, cy + 70);
+      });
+
+      ctx.fillStyle = '#b9add0';
+      ctx.font = '12px monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText('Generada con prompt IA · Intento #' + aiVariationSeed, 320, 386);
+    }
+
+    var dataUrl = canvas.toDataURL('image/png');
+    aiGeneratedDataUrls[type] = dataUrl;
+
+    var frameId = type === 'card' ? 'card-ai-frame' : 'box-ai-frame';
+    var frameEl = document.getElementById(frameId);
+    if (frameEl) {
+      frameEl.innerHTML = '<img src="' + dataUrl + '" alt="Imagen generada con prompt IA"><div class="ai-render-meta">Imagen lista (variación #' + aiVariationSeed + ') · Prompt copiado</div>';
+    }
+  }
+
+  function downloadGeneratedAI(type) {
+    var url = aiGeneratedDataUrls[type];
+    if (!url) {
+      alert('Primero tocá "Generar imagen con este prompt IA" para crear la imagen.');
+      return;
+    }
+    var a = document.createElement('a');
+    a.download = type === 'card' ? 'tarjeta-ia-magicalboxes.png' : 'caja-ia-magicalboxes.png';
+    a.href = url;
+    a.click();
+  }
+
+  function useGeneratedForWhatsApp(type) {
+    var url = aiGeneratedDataUrls[type];
+    var promptText = type === 'card'
+      ? document.getElementById('meta-card-prompt').textContent
+      : document.getElementById('meta-box-prompt').textContent;
+
+    if (!url) {
+      alert('Primero generá la imagen con el prompt IA para poder usarla en WhatsApp.');
+      return;
+    }
+
+    if (type === 'box') {
+      customUploadedPhoto = true;
+      var flyerPhoto = document.getElementById('o-photo');
+      if (flyerPhoto) flyerPhoto.innerHTML = '<img src="' + url + '" alt="Imagen IA para WhatsApp">';
+      var flyerTab = document.querySelector('[data-tab-target="p-flyer"]');
+      if (flyerTab) showTab('p-flyer', flyerTab);
+    } else {
+      var cardEl = document.getElementById('card-preview');
+      if (cardEl) {
+        cardEl.classList.add('has-ai-bg');
+        cardEl.style.backgroundImage = "url('" + url + "')";
+        cardEl.style.color = '#ffffff';
+      }
+    }
+
+    var msgWA = 'Mirá esta imagen generada con mi prompt IA de MagicalBoxes™:\n' + promptText;
+    window.open('https://api.whatsapp.com/send?text=' + encodeURIComponent(msgWA), '_blank');
+  }
+
+  function renderMLShowcases() {
+    var containers = document.querySelectorAll('[data-ml-showcase]');
+    containers.forEach(function(box, idx) {
+      var trackId = 'ml-track-' + idx;
+      var cardsHtml = ML_SHOWCASE_ITEMS.map(function(item) {
+        var mediaHtml = item.img
+          ? '<img src="' + item.img + '" alt="' + item.title + '"><span class="ml-card-emoji" style="display:none">' + item.emoji + '</span>'
+          : '<span class="ml-card-emoji">' + item.emoji + '</span>';
+
+        return '<a class="ml-card" href="' + item.url + '" target="_blank" rel="noopener noreferrer">' +
+          '<div class="ml-card-thumb"><span class="ml-card-badge">' + item.badge + '</span>' + mediaHtml + '</div>' +
+          '<div class="ml-card-body">' +
+            '<div><div class="ml-card-title">' + item.title + '</div><div class="ml-card-desc">' + item.desc + '</div></div>' +
+            '<span class="ml-card-cta">Ver en Mercado Libre →</span>' +
+          '</div>' +
+        '</a>';
+      }).join('');
+
+      box.innerHTML =
+        '<div class="ml-showcase-head">' +
+          '<div>' +
+            '<div class="ml-ar-tag">🇦🇷 Si estás en Argentina podés conseguir todos los materiales acá</div>' +
+            '<h4 class="ml-showcase-title">Vidriera de Manualidades, Peluches e Insumos Recomendados</h4>' +
+            '<p class="ml-showcase-sub">Explorá los productos seleccionados para armar tus cajas sin perder tiempo buscando proveedores.</p>' +
+          '</div>' +
+          '<div class="ml-head-actions">' +
+            '<a class="btn-ml" href="' + ML_MANUALIDADES_PELUCHES_URL + '" target="_blank" rel="noopener noreferrer">🇦🇷 Lista Manualidades y Peluches →</a>' +
+            '<a class="btn-ml-sec" href="' + ML_STORE_LISTS_URL + '" target="_blank" rel="noopener noreferrer">Ver todas las listas ML</a>' +
+          '</div>' +
+        '</div>' +
+        '<div class="ml-carousel-wrap">' +
+          '<button type="button" class="car-nav-btn" data-car-prev="' + trackId + '" aria-label="Anterior">‹</button>' +
+          '<div class="ml-carousel-track" id="' + trackId + '">' + cardsHtml + '</div>' +
+          '<button type="button" class="car-nav-btn" data-car-next="' + trackId + '" aria-label="Siguiente">›</button>' +
+        '</div>';
+    });
+
+    document.querySelectorAll('.ml-card-thumb img').forEach(function(img) {
+      img.addEventListener('error', function() {
+        this.style.display = 'none';
+        if (this.nextElementSibling) this.nextElementSibling.style.display = 'block';
+      });
+    });
+
+    document.querySelectorAll('[data-car-prev]').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var t = document.getElementById(this.getAttribute('data-car-prev'));
+        if (t) t.scrollBy({ left: -220, behavior: 'smooth' });
+      });
+    });
+
+    document.querySelectorAll('[data-car-next]').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var t = document.getElementById(this.getAttribute('data-car-next'));
+        if (t) t.scrollBy({ left: 220, behavior: 'smooth' });
+      });
+    });
+  }
+
+  function toggleHelp(show) {
+    var modal = document.getElementById('help-modal');
+    if (modal) modal.style.display = show ? 'flex' : 'none';
+  }
 
   function showFitAlert(msg) {
     var box = document.getElementById('box-fit-alert');
@@ -1516,10 +1432,10 @@
     fallback.className = 'fallback-emoji';
     fallback.textContent = data.emoji;
 
-    img.onerror = function() {
+    img.addEventListener('error', function() {
       this.style.display = 'none';
       fallback.style.display = 'block';
-    };
+    });
 
     var title = document.createElement('span');
     title.className = 'item-title';
@@ -1537,7 +1453,7 @@
     div.setAttribute('data-extra-idx', idx);
 
     var icon = document.createElement('span');
-    icon.style.fontSize = '1.65rem';
+    icon.style.fontSize = '1.5rem';
     icon.style.lineHeight = '1.2';
     icon.style.marginBottom = '3px';
     icon.textContent = '✨';
@@ -1603,8 +1519,14 @@
     var wrap = document.getElementById('extras-chips');
     if (!wrap) return;
     wrap.innerHTML = extraItems.map(function(ex, i) {
-      return '<span class="extra-chip">+ ' + ex.name + ' ($' + ex.cost.toLocaleString('es-AR') + ') <button type="button" onclick="removeExtraItem(' + i + ')" title="Quitar de la caja">×</button></span>';
+      return '<span class="extra-chip">+ ' + ex.name + ' ($' + ex.cost.toLocaleString('es-AR') + ') <button type="button" data-remove-extra="' + i + '" title="Quitar de la caja">×</button></span>';
     }).join('');
+
+    wrap.querySelectorAll('[data-remove-extra]').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        removeExtraItem(Number(this.getAttribute('data-remove-extra')));
+      });
+    });
   }
 
   function applyCustomSize() {
@@ -1717,8 +1639,9 @@
   function showTab(id, btn) {
     document.querySelectorAll('.mb-grid').forEach(function(g) { g.classList.remove('active'); });
     document.querySelectorAll('.mb-tab').forEach(function(t) { t.classList.remove('active'); });
-    document.getElementById(id).classList.add('active');
-    btn.classList.add('active');
+    var targetGrid = document.getElementById(id);
+    if (targetGrid) targetGrid.classList.add('active');
+    if (btn) btn.classList.add('active');
     if (id === 'p-flyer') {
       updateQuotePreview();
       if (!customUploadedPhoto) syncBoxThumbnailToFlyer();
@@ -1727,7 +1650,7 @@
 
   function setBoxSize(sizeKey, label, btn) {
     document.querySelectorAll('.size-btn').forEach(function(b) { b.classList.remove('active'); });
-    btn.classList.add('active');
+    if (btn) btn.classList.add('active');
     currentSize = sizeKey;
     var alertBox = document.getElementById('box-fit-alert');
     if (alertBox) alertBox.style.display = 'none';
@@ -1754,8 +1677,10 @@
     el.style.background = bg;
     el.style.borderColor = border;
     currentBoxColor = colorName;
-    btn.parentNode.querySelectorAll('.swatch').forEach(function(s) { s.classList.remove('selected'); });
-    btn.classList.add('selected');
+    if (btn && btn.parentNode) {
+      btn.parentNode.querySelectorAll('.swatch').forEach(function(s) { s.classList.remove('selected'); });
+      btn.classList.add('selected');
+    }
     updateMaterialsGuide();
   }
 
@@ -1764,8 +1689,10 @@
     el.style.background = bg;
     el.textContent = label;
     currentRibbon = label;
-    btn.parentNode.querySelectorAll('.swatch').forEach(function(s) { s.classList.remove('selected'); });
-    btn.classList.add('selected');
+    if (btn && btn.parentNode) {
+      btn.parentNode.querySelectorAll('.swatch').forEach(function(s) { s.classList.remove('selected'); });
+      btn.classList.add('selected');
+    }
     updateMaterialsGuide();
   }
 
@@ -1779,10 +1706,10 @@
         return;
       }
       activeItems.push(key);
-      btn.classList.add('active');
+      if (btn) btn.classList.add('active');
     } else {
       activeItems.splice(idx, 1);
-      btn.classList.remove('active');
+      if (btn) btn.classList.remove('active');
     }
     var alertBox = document.getElementById('box-fit-alert');
     if (alertBox) alertBox.style.display = 'none';
@@ -1815,8 +1742,10 @@
     el.style.background = bg;
     el.style.color = fg;
     el.style.borderColor = border;
-    btn.parentNode.querySelectorAll('.swatch').forEach(function(s) { s.classList.remove('selected'); });
-    btn.classList.add('selected');
+    if (btn && btn.parentNode) {
+      btn.parentNode.querySelectorAll('.swatch').forEach(function(s) { s.classList.remove('selected'); });
+      btn.classList.add('selected');
+    }
   }
 
   function loadCardBgPhoto(ev) {
@@ -1853,8 +1782,10 @@
     var band = document.getElementById('prev-band');
     band.style.background = bg;
     band.style.color = fg;
-    btn.parentNode.querySelectorAll('.swatch').forEach(function(s) { s.classList.remove('selected'); });
-    btn.classList.add('selected');
+    if (btn && btn.parentNode) {
+      btn.parentNode.querySelectorAll('.swatch').forEach(function(s) { s.classList.remove('selected'); });
+      btn.classList.add('selected');
+    }
   }
 
   function handleBoxNameSelect() {
@@ -1875,7 +1806,7 @@
     var boxEl = document.getElementById('box-preview');
     html2canvas(boxEl, { scale: 2, useCORS: true, backgroundColor: '#170d26' }).then(function(canvas) {
       document.getElementById('o-photo').innerHTML = '<img src="' + canvas.toDataURL('image/png') + '" alt="Vista previa de caja">';
-    });
+    }).catch(function() {});
   }
 
   function generateFlyerFromBox() {
@@ -1899,8 +1830,8 @@
   }
 
   function sendBoxToFlyer() {
-    var tabs = document.querySelectorAll('.mb-tab');
-    if (tabs[3]) showTab('p-flyer', tabs[3]);
+    var flyerTab = document.querySelector('[data-tab-target="p-flyer"]');
+    if (flyerTab) showTab('p-flyer', flyerTab);
     generateFlyerFromBox();
   }
 
@@ -1946,8 +1877,14 @@
       return;
     }
     listEl.innerHTML = waCatalog.map(function(item, i) {
-      return '<div class="cat-item"><div><strong>' + item.name + '</strong> · <span style="color:#f2df9b">' + item.price + '</span></div><button type="button" class="cat-del" onclick="deleteCatalogItem(' + i + ')">Quitar</button></div>';
+      return '<div class="cat-item"><div><strong>' + item.name + '</strong> · <span style="color:#f2df9b">' + item.price + '</span></div><button type="button" class="cat-del" data-del-cat="' + i + '">Quitar</button></div>';
     }).join('');
+
+    listEl.querySelectorAll('[data-del-cat]').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        deleteCatalogItem(Number(this.getAttribute('data-del-cat')));
+      });
+    });
   }
 
   function buildQuoteText() {
@@ -1956,16 +1893,10 @@
     var caja = document.getElementById('f-caja').value;
     var precio = document.getElementById('f-precio').value;
     var detalle = document.getElementById('f-detalle').value;
-    return '✨ *PRESUPUESTO — ' + negocio + '* ✨
-
-' +
-      '🎁 *Opción:* ' + caja + '
-' +
-      '📦 *Detalle:* ' + detalle + '
-' +
-      '💰 *Precio:* ' + precio + '
-
-' +
+    return '✨ *PRESUPUESTO — ' + negocio + '* ✨\n\n' +
+      '🎁 *Opción:* ' + caja + '\n' +
+      '📦 *Detalle:* ' + detalle + '\n' +
+      '💰 *Precio:* ' + precio + '\n\n' +
       '📲 Consultas y encargos al WhatsApp: ' + tel;
   }
 
@@ -1984,16 +1915,13 @@
     var lines = ['🛍️ *CATÁLOGO — ' + negocio + '* 🛍️', ''];
     if (waCatalog.length > 0) {
       waCatalog.forEach(function(c, idx) {
-        lines.push((idx + 1) + '. *' + c.name + '* — ' + c.price + '
-   ' + c.detail);
+        lines.push((idx + 1) + '. *' + c.name + '* — ' + c.price + '\n   ' + c.detail);
       });
     } else {
-      lines.push('• *' + document.getElementById('f-caja').value + '* — ' + document.getElementById('f-precio').value + '
-  ' + document.getElementById('f-detalle').value);
+      lines.push('• *' + document.getElementById('f-caja').value + '* — ' + document.getElementById('f-precio').value + '\n  ' + document.getElementById('f-detalle').value);
     }
     lines.push('', '📲 Pedidos por WhatsApp: ' + tel);
-    window.open('https://api.whatsapp.com/send?text=' + encodeURIComponent(lines.join('
-')), '_blank');
+    window.open('https://api.whatsapp.com/send?text=' + encodeURIComponent(lines.join('\n')), '_blank');
   }
 
   function addOrder() {
@@ -2018,10 +1946,8 @@
   function sendOrderReminder(idx) {
     var o = ordersList[idx];
     var negocio = document.getElementById('f-negocio').value;
-    var msg = 'Hola ' + o.client + ' 👋 Te escribo de *' + negocio + '* para confirmar tu pedido (*' + o.box + '*) para el día *' + o.date + '*.
-' +
-      '✅ Seña recibida: $' + o.deposit.toLocaleString('es-AR') + '
-' +
+    var msg = 'Hola ' + o.client + ' 👋 Te escribo de *' + negocio + '* para confirmar tu pedido (*' + o.box + '*) para el día *' + o.date + '*.\n' +
+      '✅ Seña recibida: $' + o.deposit.toLocaleString('es-AR') + '\n' +
       '💰 Saldo pendiente al retirar/enviar: $' + o.balance.toLocaleString('es-AR');
     window.open('https://api.whatsapp.com/send?text=' + encodeURIComponent(msg), '_blank');
   }
@@ -2034,8 +1960,15 @@
       return;
     }
     container.innerHTML = ordersList.map(function(o, i) {
-      return '<div class="order-card"><div class="order-top"><strong>' + o.client + ' — ' + o.box + '</strong><span class="order-badge">Entrega: ' + o.date + '</span></div><div style="color:var(--muted); font-size:0.8rem;">Total: $' + o.total.toLocaleString('es-AR') + ' · Seña: $' + o.deposit.toLocaleString('es-AR') + ' · <strong style="color:#f2df9b">Saldo: $' + o.balance.toLocaleString('es-AR') + '</strong></div><div class="order-actions"><button type="button" class="btn-mini-wa" onclick="sendOrderReminder(' + i + ')">💬 Recordar por WhatsApp</button><button type="button" class="btn-mini-del" onclick="deleteOrder(' + i + ')">Eliminar</button></div></div>';
+      return '<div class="order-card"><div class="order-top"><strong>' + o.client + ' — ' + o.box + '</strong><span class="order-badge">Entrega: ' + o.date + '</span></div><div style="color:var(--muted); font-size:0.8rem;">Total: $' + o.total.toLocaleString('es-AR') + ' · Seña: $' + o.deposit.toLocaleString('es-AR') + ' · <strong style="color:#f2df9b">Saldo: $' + o.balance.toLocaleString('es-AR') + '</strong></div><div class="order-actions"><button type="button" class="btn-mini-wa" data-rem-order="' + i + '">💬 Recordar por WhatsApp</button><button type="button" class="btn-mini-del" data-del-order="' + i + '">Eliminar</button></div></div>';
     }).join('');
+
+    container.querySelectorAll('[data-rem-order]').forEach(function(btn) {
+      btn.addEventListener('click', function() { sendOrderReminder(Number(this.getAttribute('data-rem-order'))); });
+    });
+    container.querySelectorAll('[data-del-order]').forEach(function(btn) {
+      btn.addEventListener('click', function() { deleteOrder(Number(this.getAttribute('data-del-order'))); });
+    });
   }
 
   function loadSavedBiz() {
@@ -2070,9 +2003,160 @@
       a.download = filename;
       a.href = canvas.toDataURL('image/png');
       a.click();
-    });
+    }).catch(function() {});
   }
 
+  function bindEvents() {
+    var helpModal = document.getElementById('help-modal');
+    if (helpModal) {
+      helpModal.addEventListener('click', function(e) { if (e.target === helpModal) toggleHelp(false); });
+    }
+    var btnOpenHelp = document.getElementById('btn-open-help');
+    if (btnOpenHelp) btnOpenHelp.addEventListener('click', function() { toggleHelp(true); });
+    var btnCloseHelp = document.getElementById('btn-close-help');
+    if (btnCloseHelp) btnCloseHelp.addEventListener('click', function() { toggleHelp(false); });
+
+    var btnResetTrial = document.getElementById('btn-reset-trial');
+    if (btnResetTrial) btnResetTrial.addEventListener('click', resetFreeAttempts);
+
+    document.querySelectorAll('.mb-tab').forEach(function(tabBtn) {
+      tabBtn.addEventListener('click', function() {
+        showTab(this.getAttribute('data-tab-target'), this);
+      });
+    });
+
+    document.querySelectorAll('.size-btn').forEach(function(sBtn) {
+      sBtn.addEventListener('click', function() {
+        setBoxSize(this.getAttribute('data-size-key'), this.getAttribute('data-size-label'), this);
+      });
+    });
+
+    ['cust-w', 'cust-l', 'cust-h', 'cust-max'].forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el) el.addEventListener('input', applyCustomSize);
+    });
+
+    document.querySelectorAll('#box-color-swatches .swatch').forEach(function(sw) {
+      sw.addEventListener('click', function() {
+        colorBox(this.getAttribute('data-box-bg'), this.getAttribute('data-box-border'), this.getAttribute('data-box-name'), this);
+      });
+    });
+
+    document.querySelectorAll('#ribbon-color-swatches .swatch').forEach(function(sw) {
+      sw.addEventListener('click', function() {
+        colorRibbon(this.getAttribute('data-ribbon-bg'), this.getAttribute('data-ribbon-label'), this);
+      });
+    });
+
+    document.querySelectorAll('#box-items-list .item-btn').forEach(function(ib) {
+      ib.addEventListener('click', function() {
+        togglePiece(this, this.getAttribute('data-piece-key'));
+      });
+    });
+
+    var btnAddExtra = document.getElementById('btn-add-extra');
+    if (btnAddExtra) btnAddExtra.addEventListener('click', addExtraItem);
+
+    var baseCostInput = document.getElementById('base-cost-input');
+    if (baseCostInput) baseCostInput.addEventListener('input', updateMaterialsGuide);
+    var markupInput = document.getElementById('markup-input');
+    if (markupInput) markupInput.addEventListener('input', updateMaterialsGuide);
+    var batchQty = document.getElementById('batch-qty');
+    if (batchQty) batchQty.addEventListener('input', updateMaterialsGuide);
+
+    var btnSendBoxFlyer = document.getElementById('btn-send-box-flyer');
+    if (btnSendBoxFlyer) btnSendBoxFlyer.addEventListener('click', sendBoxToFlyer);
+    var btnDlBoxPreview = document.getElementById('btn-dl-box-preview');
+    if (btnDlBoxPreview) btnDlBoxPreview.addEventListener('click', function() { savePng('box-preview', 'boceto-caja-magicalboxes.png'); });
+
+    var btnGenBoxAi = document.getElementById('btn-gen-box-ai');
+    if (btnGenBoxAi) btnGenBoxAi.addEventListener('click', function() { generateImageWithPrompt('box'); });
+    var btnDlBoxAi = document.getElementById('btn-dl-box-ai');
+    if (btnDlBoxAi) btnDlBoxAi.addEventListener('click', function() { downloadGeneratedAI('box'); });
+    var btnWaBoxAi = document.getElementById('btn-wa-box-ai');
+    if (btnWaBoxAi) btnWaBoxAi.addEventListener('click', function() { useGeneratedForWhatsApp('box'); });
+    var btnRegenBoxAi = document.getElementById('btn-regen-box-ai');
+    if (btnRegenBoxAi) btnRegenBoxAi.addEventListener('click', function() { generateImageWithPrompt('box'); });
+    var btnOpenWaBoxPrompt = document.getElementById('btn-open-wa-box-prompt');
+    if (btnOpenWaBoxPrompt) btnOpenWaBoxPrompt.addEventListener('click', function() { openMetaAI('box', this); });
+
+    var aiCardOcc = document.getElementById('ai-card-occasion');
+    if (aiCardOcc) aiCardOcc.addEventListener('change', updateMetaCardPrompt);
+    var btnSuggestCardAi = document.getElementById('btn-suggest-card-ai');
+    if (btnSuggestCardAi) btnSuggestCardAi.addEventListener('click', suggestCardAI);
+
+    ['in-para', 'in-msg', 'in-de'].forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el) el.addEventListener('input', syncCard);
+    });
+
+    document.querySelectorAll('#card-theme-swatches .swatch').forEach(function(sw) {
+      sw.addEventListener('click', function() {
+        themeCard(this.getAttribute('data-card-bg'), this.getAttribute('data-card-fg'), this.getAttribute('data-card-border'), this);
+      });
+    });
+
+    var cardBgFile = document.getElementById('card-bg-file');
+    if (cardBgFile) cardBgFile.addEventListener('change', loadCardBgPhoto);
+    var btnDlCardPreview = document.getElementById('btn-dl-card-preview');
+    if (btnDlCardPreview) btnDlCardPreview.addEventListener('click', function() { savePng('card-preview', 'tarjeta-magicalboxes.png'); });
+
+    var btnGenCardAi = document.getElementById('btn-gen-card-ai');
+    if (btnGenCardAi) btnGenCardAi.addEventListener('click', function() { generateImageWithPrompt('card'); });
+    var btnDlCardAi = document.getElementById('btn-dl-card-ai');
+    if (btnDlCardAi) btnDlCardAi.addEventListener('click', function() { downloadGeneratedAI('card'); });
+    var btnWaCardAi = document.getElementById('btn-wa-card-ai');
+    if (btnWaCardAi) btnWaCardAi.addEventListener('click', function() { useGeneratedForWhatsApp('card'); });
+    var btnRegenCardAi = document.getElementById('btn-regen-card-ai');
+    if (btnRegenCardAi) btnRegenCardAi.addEventListener('click', function() { generateImageWithPrompt('card'); });
+    var btnOpenWaCardPrompt = document.getElementById('btn-open-wa-card-prompt');
+    if (btnOpenWaCardPrompt) btnOpenWaCardPrompt.addEventListener('click', function() { openMetaAI('card', this); });
+
+    ['tag-brand', 'tag-phrase', 'tag-contact', 'band-title'].forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el) el.addEventListener('input', syncTags);
+    });
+
+    document.querySelectorAll('#band-theme-swatches .swatch').forEach(function(sw) {
+      sw.addEventListener('click', function() {
+        themeBand(this.getAttribute('data-band-bg'), this.getAttribute('data-band-fg'), this);
+      });
+    });
+
+    var btnDlTagsSheet = document.getElementById('btn-dl-tags-sheet');
+    if (btnDlTagsSheet) btnDlTagsSheet.addEventListener('click', function() { savePng('print-sheet', 'plancha-tags-faja-magicalboxes.png'); });
+
+    var btnGenFlyerAuto = document.getElementById('btn-gen-flyer-auto');
+    if (btnGenFlyerAuto) btnGenFlyerAuto.addEventListener('click', generateFlyerFromBox);
+
+    ['f-negocio', 'f-tel', 'f-caja', 'f-precio', 'f-detalle'].forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el) el.addEventListener('input', syncFlyer);
+    });
+
+    var fCajaSelect = document.getElementById('f-caja-select');
+    if (fCajaSelect) fCajaSelect.addEventListener('change', handleBoxNameSelect);
+    var flyerPhotoFile = document.getElementById('flyer-photo-file');
+    if (flyerPhotoFile) flyerPhotoFile.addEventListener('change', loadPhoto);
+
+    var btnWaFlyerPrompt = document.getElementById('btn-wa-flyer-prompt');
+    if (btnWaFlyerPrompt) btnWaFlyerPrompt.addEventListener('click', function() { openMetaAI('box', this); });
+    var btnDlFlyerPng = document.getElementById('btn-dl-flyer-png');
+    if (btnDlFlyerPng) btnDlFlyerPng.addEventListener('click', function() { savePng('flyer-preview', 'flyer-whatsapp-magicalboxes.png'); });
+    var btnAddCatalog = document.getElementById('btn-add-catalog');
+    if (btnAddCatalog) btnAddCatalog.addEventListener('click', addCurrentToCatalog);
+    var btnSendQuote = document.getElementById('btn-send-quote');
+    if (btnSendQuote) btnSendQuote.addEventListener('click', sendQuoteWhatsApp);
+    var btnSendCatalog = document.getElementById('btn-send-catalog');
+    if (btnSendCatalog) btnSendCatalog.addEventListener('click', sendCatalogWhatsApp);
+    var btnSyncBoxThumb = document.getElementById('btn-sync-box-thumb');
+    if (btnSyncBoxThumb) btnSyncBoxThumb.addEventListener('click', syncBoxThumbnailToFlyer);
+
+    var btnAddOrder = document.getElementById('btn-add-order');
+    if (btnAddOrder) btnAddOrder.addEventListener('click', addOrder);
+  }
+
+  bindEvents();
   updateFreeAttemptsUI();
   renderMLShowcases();
   rebuildBoxVisuals();
@@ -2082,6 +2166,6 @@
   renderCatalog();
   renderOrders();
   loadSavedBiz();
-</script>
+})();</script>
 </body>
 </html>
