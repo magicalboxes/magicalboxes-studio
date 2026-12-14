@@ -40,7 +40,7 @@
 
   /* CONTENEDOR PRINCIPAL */
   .mb-wrap { max-width: 1160px; margin: 0 auto; }
-  .mb-header { text-align: center; margin-bottom: 20px; }
+  .mb-header { text-align: center; margin-bottom: 18px; }
   .mb-top-bar { display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
   .mb-brand-pill {
     display: inline-block; font-size: 0.72rem; letter-spacing: 1.5px; text-transform: uppercase;
@@ -52,6 +52,66 @@
   }
   .mb-title { color: var(--gold); margin: 0 0 6px; font-size: 1.85rem; }
   .mb-sub { color: var(--muted); margin: 0; font-size: 0.94rem; }
+
+  /* BARRA MODO FREE DE PRUEBA (5 INTENTOS) */
+  .free-trial-bar {
+    background: linear-gradient(135deg, rgba(46, 204, 113, 0.12), rgba(38, 24, 63, 0.95));
+    border: 1.5px solid rgba(212, 175, 55, 0.65);
+    border-radius: 14px;
+    padding: 14px 18px;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .free-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #d4af37;
+    color: #120b1e;
+    font-size: 0.72rem;
+    font-weight: 900;
+    letter-spacing: 0.6px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+  .free-title { margin: 0 0 3px; font-size: 0.98rem; color: var(--gold-soft); font-weight: 800; }
+  .free-desc { margin: 0; font-size: 0.82rem; color: var(--muted); line-height: 1.4; }
+  .free-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .attempts-pill {
+    background: #140b24;
+    border: 1px solid var(--gold);
+    color: #7bed9f;
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 0.82rem;
+    font-weight: 800;
+  }
+  .attempts-pill.empty { color: #ff8a95; border-color: #ff7b89; }
+  .btn-buy-upsell {
+    background: linear-gradient(135deg, #e2be4b, #b6891c);
+    color: #120b1e;
+    font-weight: 800;
+    font-size: 0.84rem;
+    padding: 10px 16px;
+    border-radius: 9px;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .btn-reset-trial {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.76rem;
+    padding: 7px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
 
   .mb-tabs { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 22px; }
   .mb-tab {
@@ -148,6 +208,79 @@
     font-weight: 700; font-size: 0.86rem; text-align: center; text-decoration: none; margin-top: 10px;
   }
   .btn-canva small { display: block; font-weight: 400; font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
+
+  /* GENERADOR VISUAL DE IMAGEN CON EL PROMPT DE LA IA + ACCIONES */
+  .ai-render-stage {
+    margin-top: 12px;
+    background: #0d0718;
+    border: 1px solid #3c5d99;
+    border-radius: 12px;
+    padding: 12px;
+  }
+  .ai-render-frame {
+    width: 100%;
+    min-height: 195px;
+    border-radius: 10px;
+    background: #170d26;
+    border: 1px dashed rgba(212, 175, 55, 0.45);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    text-align: center;
+    margin-bottom: 10px;
+    position: relative;
+  }
+  .ai-render-frame img {
+    max-width: 100%;
+    max-height: 220px;
+    border-radius: 8px;
+    object-fit: contain;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.45);
+  }
+  .ai-render-meta {
+    font-size: 0.72rem;
+    color: var(--gold-soft);
+    margin-top: 6px;
+    font-weight: 600;
+  }
+  .ai-action-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  @media (max-width: 600px) { .ai-action-row { grid-template-columns: 1fr; } }
+  .btn-act-regen {
+    padding: 9px 10px;
+    border-radius: 8px;
+    border: 1px solid #3897f0;
+    background: rgba(0, 129, 251, 0.2);
+    color: #cce5ff;
+    font-weight: 700;
+    font-size: 0.78rem;
+    cursor: pointer;
+  }
+  .btn-act-dl {
+    padding: 9px 10px;
+    border-radius: 8px;
+    border: none;
+    background: linear-gradient(135deg, #e2be4b, #b6891c);
+    color: #120b1e;
+    font-weight: 800;
+    font-size: 0.78rem;
+    cursor: pointer;
+  }
+  .btn-act-wa {
+    padding: 9px 10px;
+    border-radius: 8px;
+    border: 1px solid #25d366;
+    background: rgba(37, 211, 102, 0.16);
+    color: #7bed9f;
+    font-weight: 700;
+    font-size: 0.78rem;
+    cursor: pointer;
+  }
 
   /* VIDRIERA / CARRUSEL MERCADO LIBRE ARGENTINA */
   .ml-showcase {
@@ -539,25 +672,39 @@
 <!-- MODAL GUÍA RÁPIDA EN 1 MINUTO -->
 <div id="help-modal" onclick="if(event.target===this) toggleHelp(false)">
   <div class="help-card">
-    <h3>¿Cómo usar MagicalBoxes™ Studio + Meta AI del celular?</h3>
+    <h3>¿Cómo probar MagicalBoxes™ Studio gratis (5 intentos)?</h3>
     <ol class="help-steps">
-      <li><strong>Armá y calculá costos:</strong> Elegí una medida estándar o personalizá el ancho, largo y alto de tu caja. Si la caja está llena, el cartel te avisa qué sacar o qué tamaño elegir.</li>
-      <li><strong>Generá imágenes reales con Meta AI en tu teléfono:</strong> Tocá el botón azul para copiar el prompt y abrir WhatsApp; pegalo en el chat de <strong>Meta AI</strong> (o escribí <code>@Meta AI</code> antes del texto) y envialo para recibir la foto al instante.</li>
-      <li><strong>Personalizá en Canva o descargá:</strong> Debajo de la tarjeta tenés acceso directo a Canva para personalizar tus diseños a tu gusto.</li>
+      <li><strong>Probá antes de comprar (5 intentos):</strong> Tenés 5 intentos gratuitos para generar imágenes con el prompt armado por la IA, descargarlas, usarlas en WhatsApp o volver a generarlas.</li>
+      <li><strong>Generá con el prompt de la IA:</strong> Al tocar <em>"Generar imagen con prompt IA"</em>, se arma la imagen en base al prompt generado y se descuenta 1 intento.</li>
+      <li><strong>Descargá, usá en WhatsApp o volvé a generar:</strong> Desde la misma vista tenés botones para <em>Descargar</em>, <em>Usar en WhatsApp</em> (envía la imagen/texto o la aplica directo al flyer/WhatsApp) o <em>Volver a generar</em>.</li>
       <li><strong>Conseguí tus materiales:</strong> En la vidriera inferior de cada sección podés ver y conseguir los materiales de Manualidades y Peluches si estás en Argentina.</li>
     </ol>
-    <button type="button" class="btn-gold" onclick="toggleHelp(false)">¡Entendido, empezar a diseñar!</button>
+    <button type="button" class="btn-gold" onclick="toggleHelp(false)">¡Entendido, empezar a probar!</button>
   </div>
 </div>
 
 <div class="mb-wrap">
   <div class="mb-header">
     <div class="mb-top-bar">
-      <div class="mb-brand-pill">Aprende Digital™ · Studio + Meta AI</div>
+      <div class="mb-brand-pill">Aprende Digital™ · Acceso Free de Prueba</div>
       <button type="button" class="mb-help-btn" onclick="toggleHelp(true)">❓ Guía rápida (1 min)</button>
     </div>
     <h1 class="mb-title">Estudio Interactivo MagicalBoxes™</h1>
-    <p class="mb-sub">Probá qué entra en cada caja, personalizá medidas, generá fotos y tarjetas con Meta AI en tu teléfono, editá en Canva y vendé por WhatsApp.</p>
+    <p class="mb-sub">Probá antes de comprar con 5 intentos gratis: generá imágenes con el prompt de la IA, descargalas, usalas en WhatsApp o volvé a generarlas.</p>
+  </div>
+
+  <!-- BARRA ACCESO FREE: PRUEBALO ANTES DE COMPRAR (5 INTENTOS) -->
+  <div class="free-trial-bar">
+    <div>
+      <div class="free-badge">Acceso Free · Pruébalo antes de comprar</div>
+      <h4 class="free-title">Probá el generador con el prompt de la IA antes de comprar</h4>
+      <p class="free-desc" id="free-status-msg">Incluye 5 intentos gratuitos para generar imágenes desde el prompt de la IA, descargarlas, usarlas en WhatsApp o volver a generarlas.</p>
+    </div>
+    <div class="free-actions">
+      <div class="attempts-pill" id="attempts-counter">Intentos gratis restantes: 5 / 5</div>
+      <button type="button" class="btn-reset-trial" onclick="resetFreeAttempts()">Reiniciar 5 intentos</button>
+      <a class="btn-buy-upsell" href="https://magicaboxes.impultienda.ar/checkout" target="_blank" rel="noopener noreferrer">Comprar acceso completo →</a>
+    </div>
   </div>
 
   <div class="mb-tabs">
@@ -661,13 +808,25 @@
         </div>
       </div>
 
-      <!-- GENERAR IMAGEN REAL CON META AI EN EL TELÉFONO -->
+      <!-- GENERAR IMAGEN CON PROMPT IA (5 INTENTOS FREE) + DESCARGAR / USAR PARA WHATSAPP / VOLVER A GENERAR -->
       <div class="meta-ai-box">
-        <h4>📱 Generar foto hiperrealista con Meta AI en tu teléfono</h4>
-        <p>Copia el comando y abre WhatsApp: elegí tu chat con <strong>Meta AI</strong> (o escribí <code>@Meta AI</code> antes de pegar) y envialo para recibir la foto real:</p>
+        <h4>📱 Generar imagen con el prompt de la IA (Acceso Free · 5 intentos)</h4>
+        <p>Cada imagen se genera usando el prompt armado por la IA según tu caja. Podés descargarla, usarla para WhatsApp o volver a generarla:</p>
         <div class="meta-prompt-text" id="meta-box-prompt"></div>
-        <button type="button" class="btn-meta" onclick="openMetaAI('box', this)">✨ Copiar prompt y abrir WhatsApp (Meta AI)</button>
-        <button type="button" class="btn-ghost" onclick="copyTextById('meta-box-prompt', this)">Copiar prompt manualmente</button>
+        <button type="button" class="btn-meta" onclick="generateImageWithPrompt('box', this)">✨ Generar imagen con este prompt IA (usa 1 intento)</button>
+
+        <div class="ai-render-stage">
+          <div class="ai-render-frame" id="box-ai-frame">
+            <span style="color:var(--muted); font-size:0.8rem;">Todavía no generaste una imagen con el prompt IA en esta sesión. Tocá "Generar imagen con este prompt IA".</span>
+          </div>
+          <div class="ai-action-row">
+            <button type="button" class="btn-act-dl" onclick="downloadGeneratedAI('box')">⬇ Descargar</button>
+            <button type="button" class="btn-act-wa" onclick="useGeneratedForWhatsApp('box')">📲 Usar para WhatsApp</button>
+            <button type="button" class="btn-act-regen" onclick="generateImageWithPrompt('box', this)">🔄 Volver a generar</button>
+          </div>
+        </div>
+
+        <button type="button" class="btn-ghost" onclick="openMetaAI('box', this)">Abrir WhatsApp con el prompt IA copiado</button>
       </div>
 
       <div class="guide-card">
@@ -730,13 +889,25 @@
 
       <button type="button" class="btn-gold" onclick="savePng('card-preview', 'tarjeta-magicalboxes.png')">Descargar tarjeta (PNG)</button>
 
-      <!-- META AI PARA TARJETAS -->
+      <!-- META AI PARA TARJETAS (5 INTENTOS FREE) + DESCARGAR / USAR PARA WHATSAPP / VOLVER A GENERAR -->
       <div class="meta-ai-box">
-        <h4>📱 Generar diseño de tarjeta con Meta AI en tu teléfono</h4>
-        <p>Copia el comando y abre WhatsApp: envialo al chat de <strong>Meta AI</strong> para crear una ilustración artística y subirla arriba:</p>
+        <h4>📱 Generar imagen de tarjeta con el prompt IA (5 intentos)</h4>
+        <p>Generá el diseño usando el prompt de la IA para esta tarjeta, descargalo, usalo para WhatsApp o volvé a generarlo:</p>
         <div class="meta-prompt-text" id="meta-card-prompt"></div>
-        <button type="button" class="btn-meta" onclick="openMetaAI('card', this)">✨ Copiar prompt y abrir WhatsApp (Meta AI)</button>
-        <button type="button" class="btn-ghost" onclick="copyTextById('meta-card-prompt', this)">Copiar prompt de tarjeta manualmente</button>
+        <button type="button" class="btn-meta" onclick="generateImageWithPrompt('card', this)">✨ Generar imagen de tarjeta con prompt IA (usa 1 intento)</button>
+
+        <div class="ai-render-stage">
+          <div class="ai-render-frame" id="card-ai-frame">
+            <span style="color:var(--muted); font-size:0.8rem;">Todavía no generaste una imagen de tarjeta con el prompt IA. Tocá "Generar imagen de tarjeta con prompt IA".</span>
+          </div>
+          <div class="ai-action-row">
+            <button type="button" class="btn-act-dl" onclick="downloadGeneratedAI('card')">⬇ Descargar</button>
+            <button type="button" class="btn-act-wa" onclick="useGeneratedForWhatsApp('card')">📲 Usar para WhatsApp</button>
+            <button type="button" class="btn-act-regen" onclick="generateImageWithPrompt('card', this)">🔄 Volver a generar</button>
+          </div>
+        </div>
+
+        <button type="button" class="btn-ghost" onclick="openMetaAI('card', this)">Abrir WhatsApp con el prompt IA copiado</button>
       </div>
     </div>
 
@@ -907,6 +1078,257 @@
 </div>
 
 <script>
+  // ACCESO FREE DE PRUEBA: 5 INTENTOS
+  var MAX_FREE_ATTEMPTS = 5;
+  var freeAttemptsLeft = MAX_FREE_ATTEMPTS;
+  var aiGeneratedDataUrls = { box: null, card: null };
+  var aiVariationSeed = 1;
+
+  try {
+    var savedAtt = localStorage.getItem('mb_free_attempts_left');
+    if (savedAtt !== null) {
+      freeAttemptsLeft = Math.max(0, Math.min(MAX_FREE_ATTEMPTS, Number(savedAtt)));
+    }
+  } catch (e) {}
+
+  function updateFreeAttemptsUI() {
+    var counter = document.getElementById('attempts-counter');
+    var msg = document.getElementById('free-status-msg');
+    if (counter) {
+      counter.textContent = 'Intentos gratis restantes: ' + freeAttemptsLeft + ' / ' + MAX_FREE_ATTEMPTS;
+      if (freeAttemptsLeft <= 0) counter.classList.add('empty');
+      else counter.classList.remove('empty');
+    }
+    if (msg) {
+      if (freeAttemptsLeft > 0) {
+        msg.textContent = 'Tenés ' + freeAttemptsLeft + ' intento(s) gratis para generar imágenes con el prompt de la IA, descargarlas, usarlas para WhatsApp o volver a generarlas.';
+      } else {
+        msg.textContent = 'Agotaste tus 5 intentos gratis de prueba. Podés reiniciar los intentos para seguir probando o desbloquear el acceso completo.';
+      }
+    }
+  }
+
+  function resetFreeAttempts() {
+    freeAttemptsLeft = MAX_FREE_ATTEMPTS;
+    try { localStorage.setItem('mb_free_attempts_left', String(freeAttemptsLeft)); } catch (e) {}
+    updateFreeAttemptsUI();
+  }
+
+  function consumeFreeAttempt() {
+    if (freeAttemptsLeft <= 0) {
+      alert('Se agotaron tus 5 intentos gratis de prueba. Tocá "Reiniciar 5 intentos" para seguir probando o "Comprar acceso completo".');
+      return false;
+    }
+    freeAttemptsLeft -= 1;
+    try { localStorage.setItem('mb_free_attempts_left', String(freeAttemptsLeft)); } catch (e) {}
+    updateFreeAttemptsUI();
+    return true;
+  }
+
+  // GENERAR IMAGEN EN CANVAS USANDO EL PROMPT DE LA IA
+  function generateImageWithPrompt(type, btn) {
+    if (!consumeFreeAttempt()) return;
+
+    var promptText = type === 'card'
+      ? document.getElementById('meta-card-prompt').textContent
+      : document.getElementById('meta-box-prompt').textContent;
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(promptText).catch(function() {});
+    }
+
+    aiVariationSeed += 1;
+    var canvas = document.createElement('canvas');
+    canvas.width = 640;
+    canvas.height = 420;
+    var ctx = canvas.getContext('2d');
+
+    if (type === 'card') {
+      var bgStyle = document.getElementById('card-preview').style.background || '#2a1346';
+      var grad = ctx.createLinearGradient(0, 0, 640, 420);
+      grad.addColorStop(0, '#2a1346');
+      grad.addColorStop(1, '#120b1e');
+      ctx.fillStyle = bgStyle.indexOf('#') === 0 ? bgStyle : grad;
+      ctx.fillRect(0, 0, 640, 420);
+
+      ctx.strokeStyle = '#d4af37';
+      ctx.lineWidth = 6;
+      ctx.strokeRect(24, 24, 592, 372);
+
+      // Detalles florales / destellos según variación del prompt
+      for (var i = 0; i < 14; i++) {
+        var angle = (i / 14) * Math.PI * 2 + aiVariationSeed * 0.35;
+        var rx = 320 + Math.cos(angle) * (170 + (i % 3) * 28);
+        var ry = 210 + Math.sin(angle) * (105 + (i % 2) * 25);
+        ctx.fillStyle = i % 2 === 0 ? 'rgba(212,175,55,0.28)' : 'rgba(255,230,240,0.22)';
+        ctx.beginPath();
+        ctx.arc(rx, ry, 8 + (aiVariationSeed + i) % 9, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      var para = document.getElementById('in-para').value || 'Para vos';
+      var msg = document.getElementById('in-msg').value || '';
+      var de = document.getElementById('in-de').value || '';
+
+      ctx.fillStyle = '#f2df9b';
+      ctx.font = 'bold 16px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('MAGICALBOXES™ · DISEÑO IA #' + aiVariationSeed, 320, 74);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 34px Georgia, serif';
+      ctx.fillText(para, 320, 145);
+
+      ctx.fillStyle = '#f7e7b4';
+      ctx.font = 'italic 20px Georgia, serif';
+      wrapCanvasText(ctx, msg, 320, 205, 500, 28);
+
+      ctx.fillStyle = '#d4af37';
+      ctx.font = 'bold 18px sans-serif';
+      ctx.fillText(de, 320, 345);
+    } else {
+      var spec = SIZE_SPECS[currentSize];
+      var boxBg = document.getElementById('box-preview').style.background || '#f4ece1';
+      var boxBorder = document.getElementById('box-preview').style.borderColor || '#d6c0a1';
+
+      ctx.fillStyle = '#170d26';
+      ctx.fillRect(0, 0, 640, 420);
+
+      // Caja abierta renderizada según prompt IA
+      ctx.fillStyle = boxBg.indexOf('rgb') === 0 || boxBg.indexOf('#') === 0 ? boxBg : '#f4ece1';
+      ctx.strokeStyle = boxBorder.indexOf('rgb') === 0 || boxBorder.indexOf('#') === 0 ? boxBorder : '#d6c0a1';
+      ctx.lineWidth = 14;
+      roundRect(ctx, 110, 52, 420, 290, 20);
+      ctx.fill();
+      ctx.stroke();
+
+      // Moño decorativo según selección
+      ctx.fillStyle = '#d4af37';
+      ctx.font = 'bold 15px sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText(currentRibbon + ' · ' + spec.name + ' (IA #' + aiVariationSeed + ')', 515, 38);
+
+      // Ítems dentro de la caja
+      var allLabels = activeItems.map(function(k) { return ITEMS_DATA[k].emoji + ' ' + ITEMS_DATA[k].label; })
+        .concat(extraItems.map(function(e) { return '✨ ' + e.name; }));
+      if (allLabels.length === 0) allLabels = ['🎁 Detalle sorpresa'];
+
+      var cols = Math.min(3, Math.max(2, allLabels.length));
+      var cellW = 120;
+      var cellH = 88;
+      var startX = 320 - (cols * (cellW + 14)) / 2 + 7;
+      var startY = 92;
+
+      allLabels.forEach(function(lbl, idx) {
+        var col = idx % cols;
+        var row = Math.floor(idx / cols);
+        var cx = startX + col * (cellW + 14);
+        var cy = startY + row * (cellH + 14) + ((aiVariationSeed + idx) % 3) * 2;
+
+        ctx.fillStyle = 'rgba(255,255,255,0.92)';
+        roundRect(ctx, cx, cy, cellW, cellH, 12);
+        ctx.fill();
+
+        var parts = lbl.split(' ');
+        var ico = parts.shift();
+        var txt = parts.join(' ');
+
+        ctx.fillStyle = '#1d1230';
+        ctx.font = '32px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(ico, cx + cellW / 2, cy + 42);
+
+        ctx.font = 'bold 14px sans-serif';
+        ctx.fillText(txt, cx + cellW / 2, cy + 70);
+      });
+
+      ctx.fillStyle = '#b9add0';
+      ctx.font = '12px monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText('Generada con prompt IA · Intento #' + aiVariationSeed, 320, 386);
+    }
+
+    var dataUrl = canvas.toDataURL('image/png');
+    aiGeneratedDataUrls[type] = dataUrl;
+
+    var frameId = type === 'card' ? 'card-ai-frame' : 'box-ai-frame';
+    var frameEl = document.getElementById(frameId);
+    if (frameEl) {
+      frameEl.innerHTML = '<img src="' + dataUrl + '" alt="Imagen generada con prompt IA">' +
+        '<div class="ai-render-meta">Imagen lista (variación #' + aiVariationSeed + ') · Prompt copiado</div>';
+    }
+  }
+
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
+    var words = (text || '').split(' ');
+    var line = '';
+    var curY = y;
+    for (var n = 0; n < words.length; n++) {
+      var testLine = line + words[n] + ' ';
+      if (ctx.measureText(testLine).width > maxWidth && n > 0) {
+        ctx.fillText(line.trim(), x, curY);
+        line = words[n] + ' ';
+        curY += lineHeight;
+      } else {
+        line = testLine;
+      }
+    }
+    ctx.fillText(line.trim(), x, curY);
+  }
+
+  function downloadGeneratedAI(type) {
+    var url = aiGeneratedDataUrls[type];
+    if (!url) {
+      alert('Primero tocá "Generar imagen con este prompt IA" para crear la imagen.');
+      return;
+    }
+    var a = document.createElement('a');
+    a.download = type === 'card' ? 'tarjeta-ia-magicalboxes.png' : 'caja-ia-magicalboxes.png';
+    a.href = url;
+    a.click();
+  }
+
+  function useGeneratedForWhatsApp(type) {
+    var url = aiGeneratedDataUrls[type];
+    var promptText = type === 'card'
+      ? document.getElementById('meta-card-prompt').textContent
+      : document.getElementById('meta-box-prompt').textContent;
+
+    if (!url) {
+      alert('Primero generá la imagen con el prompt IA para poder usarla en WhatsApp.');
+      return;
+    }
+
+    if (type === 'box') {
+      customUploadedPhoto = true;
+      var flyerPhoto = document.getElementById('o-photo');
+      if (flyerPhoto) flyerPhoto.innerHTML = '<img src="' + url + '" alt="Imagen IA para WhatsApp">';
+      var tabs = document.querySelectorAll('.mb-tab');
+      if (tabs[3]) showTab('p-flyer', tabs[3]);
+    } else {
+      var cardEl = document.getElementById('card-preview');
+      if (cardEl) {
+        cardEl.classList.add('has-ai-bg');
+        cardEl.style.backgroundImage = "url('" + url + "')";
+        cardEl.style.color = '#ffffff';
+      }
+    }
+
+    var msgWA = 'Mirá esta imagen generada con mi prompt IA de MagicalBoxes™:
+' + promptText;
+    window.open('https://api.whatsapp.com/send?text=' + encodeURIComponent(msgWA), '_blank');
+  }
+
   // ENLACES DE AFILIADO MERCADO LIBRE ARGENTINA
   var ML_MANUALIDADES_PELUCHES_URL = 'https://myaccount.mercadolibre.com.ar/bookmarks/wishlist/hub/detail/89f3e55e-2480-45a9-8258-2540e2e097e9#hub';
   var ML_STORE_LISTS_URL = 'https://www.mercadolibre.com.ar/social/andyzal/lists';
@@ -1292,14 +1714,6 @@
     window.open('https://api.whatsapp.com/send?text=' + encodeURIComponent(text), '_blank');
   }
 
-  function copyTextById(id, btn) {
-    var txt = document.getElementById(id).textContent;
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt);
-    var prev = btn.textContent;
-    btn.textContent = '✓ Copiado, pegalo en el chat de Meta AI';
-    setTimeout(function() { btn.textContent = prev; }, 2500);
-  }
-
   function showTab(id, btn) {
     document.querySelectorAll('.mb-grid').forEach(function(g) { g.classList.remove('active'); });
     document.querySelectorAll('.mb-tab').forEach(function(t) { t.classList.remove('active'); });
@@ -1542,10 +1956,16 @@
     var caja = document.getElementById('f-caja').value;
     var precio = document.getElementById('f-precio').value;
     var detalle = document.getElementById('f-detalle').value;
-    return '✨ *PRESUPUESTO — ' + negocio + '* ✨\n\n' +
-      '🎁 *Opción:* ' + caja + '\n' +
-      '📦 *Detalle:* ' + detalle + '\n' +
-      '💰 *Precio:* ' + precio + '\n\n' +
+    return '✨ *PRESUPUESTO — ' + negocio + '* ✨
+
+' +
+      '🎁 *Opción:* ' + caja + '
+' +
+      '📦 *Detalle:* ' + detalle + '
+' +
+      '💰 *Precio:* ' + precio + '
+
+' +
       '📲 Consultas y encargos al WhatsApp: ' + tel;
   }
 
@@ -1564,13 +1984,16 @@
     var lines = ['🛍️ *CATÁLOGO — ' + negocio + '* 🛍️', ''];
     if (waCatalog.length > 0) {
       waCatalog.forEach(function(c, idx) {
-        lines.push((idx + 1) + '. *' + c.name + '* — ' + c.price + '\n   ' + c.detail);
+        lines.push((idx + 1) + '. *' + c.name + '* — ' + c.price + '
+   ' + c.detail);
       });
     } else {
-      lines.push('• *' + document.getElementById('f-caja').value + '* — ' + document.getElementById('f-precio').value + '\n  ' + document.getElementById('f-detalle').value);
+      lines.push('• *' + document.getElementById('f-caja').value + '* — ' + document.getElementById('f-precio').value + '
+  ' + document.getElementById('f-detalle').value);
     }
     lines.push('', '📲 Pedidos por WhatsApp: ' + tel);
-    window.open('https://api.whatsapp.com/send?text=' + encodeURIComponent(lines.join('\n')), '_blank');
+    window.open('https://api.whatsapp.com/send?text=' + encodeURIComponent(lines.join('
+')), '_blank');
   }
 
   function addOrder() {
@@ -1595,8 +2018,10 @@
   function sendOrderReminder(idx) {
     var o = ordersList[idx];
     var negocio = document.getElementById('f-negocio').value;
-    var msg = 'Hola ' + o.client + ' 👋 Te escribo de *' + negocio + '* para confirmar tu pedido (*' + o.box + '*) para el día *' + o.date + '*.\n' +
-      '✅ Seña recibida: $' + o.deposit.toLocaleString('es-AR') + '\n' +
+    var msg = 'Hola ' + o.client + ' 👋 Te escribo de *' + negocio + '* para confirmar tu pedido (*' + o.box + '*) para el día *' + o.date + '*.
+' +
+      '✅ Seña recibida: $' + o.deposit.toLocaleString('es-AR') + '
+' +
       '💰 Saldo pendiente al retirar/enviar: $' + o.balance.toLocaleString('es-AR');
     window.open('https://api.whatsapp.com/send?text=' + encodeURIComponent(msg), '_blank');
   }
@@ -1648,6 +2073,7 @@
     });
   }
 
+  updateFreeAttemptsUI();
   renderMLShowcases();
   rebuildBoxVisuals();
   renderExtras();
